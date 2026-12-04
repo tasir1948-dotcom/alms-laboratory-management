@@ -1,10 +1,301 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>ALMS - Advanced Laboratory Management Software</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103b55">
+<meta name="description" content="ALMS Advanced Laboratory Management Software - Complete Online and Offline Laboratory Management Solution.">
+<title>ALMS | Advanced Laboratory Management Software</title>
+<style>
+:root{
+--navy:#103b55;
+--blue:#176b91;
+--green:#16a58a;
+--light:#f2f8fb;
+--text:#263b49;
+--muted:#718391;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;background:white;z-index:10;border-bottom:1px solid #e8eef2}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--navy)}
+.logo-icon{background:var(--navy);color:white;width:45px;height:45px;border-radius:12px;display:grid;place-items:center;font-size:27px;font-weight:bold}
+.logo h2{font-size:24px;line-height:1.1}
+.logo small{font-size:9px;letter-spacing:1px;color:var(--muted)}
+nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:bold}
+nav a:hover{color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:white;padding:12px 21px;border-radius:7px;font-weight:bold;font-size:13px}
+.btn:hover{background:#11836e}
+.menu{display:none;border:0;background:none;font-size:27px;color:var(--navy)}
+.hero{background:linear-gradient(120deg,#103b55,#176b91);color:white;padding:85px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}
+.tag{display:inline-block;padding:7px 14px;border:1px solid #ffffff55;border-radius:30px;font-size:11px;margin-bottom:20px}
+.hero h1{font-size:clamp(35px,5vw,57px);line-height:1.12;margin-bottom:20px}
+.hero h1 span{color:#55dfbd}
+.hero p{color:#d9e9f1;font-size:15px;margin-bottom:28px;max-width:550px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-outline{background:transparent;border:1px solid white}
+.preview{background:white;color:var(--text);padding:20px;border-radius:15px;box-shadow:0 20px 50px #001b2a55}
+.preview-head{display:flex;justify-content:space-between;font-size:13px;font-weight:bold;margin-bottom:17px}
+.online{color:var(--green)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:18px;background:var(--light);border-radius:9px}
+.stat small{color:var(--muted);font-size:11px}
+.stat h3{font-size:25px;color:var(--navy)}
+.preview-foot{margin-top:13px;padding:12px;background:#eaf8f4;color:#16876e;border-radius:8px;font-size:12px}
+.trust{padding:25px 0;border-bottom:1px solid #eee}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:15px}
+.trust strong{display:block;color:var(--navy)}
+.trust span{font-size:11px;color:var(--muted)}
+section{padding:75px 0}
+.heading{text-align:center;max-width:700px;margin:0 auto 38px}
+.heading span{color:var(--green);font-size:11px;font-weight:bold;letter-spacing:2px}
+.heading h2{font-size:34px;color:var(--navy);margin:8px 0}
+.heading p{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about-box{background:var(--light);padding:30px;border-radius:14px}
+.about-box h3{font-size:25px;color:var(--navy);margin-bottom:12px}
+.about-box p{font-size:14px;color:var(--muted)}
+.checks{list-style:none;margin-top:17px}
+.checks li{margin:10px 0;font-size:13px;font-weight:bold}
+.checks li:before{content:"✓";color:var(--green);margin-right:10px}
+.about-visual{background:linear-gradient(135deg,var(--navy),var(--green));color:white;border-radius:14px;min-height:290px;display:grid;place-content:center;text-align:center;padding:25px}
+.about-visual div{font-size:65px}
+.about-visual h3{font-size:25px}
+.about-visual p{font-size:13px;color:#e0fff6}
+.features{background:var(--light)}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.feature{background:white;padding:20px;border:1px solid #e7eef1;border-radius:11px;transition:.2s}
+.feature:hover{transform:translateY(-4px);box-shadow:0 10px 25px #103b5512}
+.feature-icon{width:42px;height:42px;display:grid;place-items:center;background:#e8f8f4;color:var(--green);border-radius:9px;font-size:21px;margin-bottom:12px}
+.feature h3{font-size:13px;color:var(--navy);margin-bottom:5px}
+.feature p{font-size:11px;color:var(--muted)}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mode-card{background:var(--light);border:1px solid #e5eff4;padding:28px;border-radius:13px}
+.mode-card div{font-size:35px}
+.mode-card h3{color:var(--navy);font-size:21px;margin:8px 0}
+.mode-card p{font-size:13px;color:var(--muted)}
+.highlight{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:55px 0}
+.highlight-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.highlight h2{font-size:29px}
+.highlight p{font-size:13px;color:#d5e8ef}
+.highlight .btn{white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--light);padding:25px;text-align:center;border-radius:12px}
+.step b{width:43px;height:43px;background:var(--navy);color:white;border-radius:50%;display:grid;place-items:center;margin:auto}
+.step h3{color:var(--navy);font-size:16px;margin:12px 0 5px}
+.step p{font-size:12px;color:var(--muted)}
+.contact{background:var(--light)}
+.contact-box{background:white;padding:40px;max-width:750px;margin:auto;text-align:center;border-radius:15px}
+.contact-box h2{font-size:30px;color:var(--navy);margin-bottom:10px}
+.contact-box p{color:var(--muted);font-size:14px;margin-bottom:22px}
+footer{background:#0b2c40;color:white;padding:32px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:11px;color:#b8ced8}
+footer a{color:#55dfbd;font-size:12px}
+@media(max-width:900px){
+.menu{display:block}
+nav{display:none;position:absolute;top:76px;left:0;width:100%;background:white;padding:20px;flex-direction:column;align-items:flex-start}
+nav.active{display:flex}
+.hero-grid{grid-template-columns:1fr}
+.preview{max-width:550px;width:100%;margin:auto}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+section{padding:55px 0}
+.hero{padding:65px 0}
+.hero-grid,.about-grid,.mode-grid{grid-template-columns:1fr}
+.hero h1{font-size:38px}
+.trust-grid{grid-template-columns:1fr}
+.feature-grid{grid-template-columns:1fr 1fr;gap:10px}
+.feature{padding:15px 11px}
+.highlight-inner{align-items:flex-start;flex-direction:column}
+.steps{grid-template-columns:1fr}
+.contact-box{padding:25px 17px}
+.footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:350px){.feature-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <h1>Welcome to ALMS</h1>
-  <p>Advanced Laboratory Management Software</p>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">
+<div class="logo-icon">✚</div>
+<div><h2>ALMS</h2><small>ADVANCED LAB MANAGEMENT</small></div>
+</a>
+<button class="menu" onclick="document.getElementById('nav').classList.toggle('active')" aria-label="Menu">☰</button>
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#system">System</a>
+<a href="#contact">Contact</a>
+<a class="btn" href="#contact">Request Demo</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="tag">✦ COMPLETE LABORATORY SOLUTION</span>
+<h1>Smart Laboratory <span>Management</span> Software</h1>
+<p>Manage your laboratory operations with ALMS. A complete laboratory management solution designed for modern diagnostic laboratories.</p>
+<div class="actions">
+<a class="btn" href="#features">Explore Features →</a>
+<a class="btn btn-outline" href="#contact">Request a Demo</a>
+</div>
+</div>
+<div class="preview">
+<div class="preview-head"><span>ALMS Dashboard Preview</span><span class="online">● Preview</span></div>
+<div class="stats">
+<div class="stat"><small>Total Patients</small><h3>1,250</h3></div>
+<div class="stat"><small>Total Tests</small><h3>3,480</h3></div>
+<div class="stat"><small>Completed Reports</small><h3>2,940</h3></div>
+<div class="stat"><small>Pending Reports</small><h3>125</h3></div>
+</div>
+<div class="preview-foot">✓ Professional Laboratory Management Interface</div>
+</div>
+</div>
+</section>
+
+<div class="trust">
+<div class="container trust-grid">
+<div><strong>Multi-Laboratory</strong><span>Separate Laboratory Accounts</span></div>
+<div><strong>Online + Offline</strong><span>Flexible Working Options</span></div>
+<div><strong>Complete Management</strong><span>All Lab Operations</span></div>
+</div>
+</div>
+
+<section id="about">
+<div class="container">
+<div class="heading"><span>ABOUT ALMS</span><h2>One Complete Laboratory Solution</h2><p>Designed to simplify laboratory operations, patient management and reporting.</p></div>
+<div class="about-grid">
+<div class="about-box">
+<h3>Manage Your Lab Smarter</h3>
+<p>ALMS brings laboratory management functions together in one organized platform. Each laboratory can use its own account and settings.</p>
+<ul class="checks">
+<li>Separate Laboratory Accounts</li>
+<li>Patient and Test Management</li>
+<li>Professional Report Printing</li>
+<li>Custom Laboratory Branding</li>
+<li>Billing and Expense Management</li>
+<li>Online and Offline Workflow</li>
+</ul>
+</div>
+<div class="about-visual">
+<div>✚</div><h3>ALMS</h3><p>Advanced Laboratory Management Software</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="container">
+<div class="heading"><span>POWERFUL FEATURES</span><h2>Everything Your Lab Needs</h2><p>Explore the laboratory management features available in ALMS.</p></div>
+<div class="feature-grid" id="featureGrid"></div>
+</div>
+</section>
+
+<section id="system">
+<div class="container">
+<div class="heading"><span>FLEXIBLE WORKING</span><h2>Online & Offline System</h2><p>Choose a workflow that supports your laboratory operations.</p></div>
+<div class="mode-grid">
+<div class="mode-card"><div>☁️</div><h3>Online System</h3><p>Cloud-based access for connected laboratory accounts, subject to the software's backend and synchronization setup.</p></div>
+<div class="mode-card"><div>💻</div><h3>Offline System</h3><p>Local working capability, with synchronization when internet access becomes available, where configured.</p></div>
+</div>
+</div>
+</section>
+
+<section class="highlight">
+<div class="container highlight-inner">
+<div><h2>Make Your Laboratory Management Easier</h2><p>Discover the ALMS laboratory management solution.</p></div>
+<a class="btn" href="#contact">Contact Us →</a>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="heading"><span>GET STARTED</span><h2>Start With ALMS</h2><p>Learn about the software and request a demonstration.</p></div>
+<div class="steps">
+<div class="step"><b>1</b><h3>Contact Us</h3><p>Get in touch to discuss your laboratory requirements.</p></div>
+<div class="step"><b>2</b><h3>Request a Demo</h3><p>Explore the software features and workflow.</p></div>
+<div class="step"><b>3</b><h3>Get Started</h3><p>Set up your laboratory account and configuration.</p></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="contact-box">
+<h2>Request ALMS Demo</h2>
+<p>Interested in ALMS? Contact us to learn more about features, account setup and availability.</p>
+<a class="btn" href="mailto:YOUR-EMAIL@example.com">Contact for Demo</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<div><strong>✚ ALMS</strong><p>Advanced Laboratory Management Software</p></div>
+<p>© <span id="year"></span> ALMS. All rights reserved.</p>
+<a href="#home">Back to Top ↑</a>
+</div>
+</footer>
+
+<script>
+const features = [
+["▦","Dashboard & Analytics","Overview of laboratory operations."],
+["👤","Patient Registration","Register and manage patient details."],
+["🆔","Patient ID & MR Number","Unique patient identification."],
+["☎","Patient Contact Number","Store patient contact details."],
+["⌕","Online Patient Tracking","Patient tracking capabilities."],
+["▤","Laboratory Departments","Organize laboratory departments."],
+["🧪","Test Management","Manage laboratory tests."],
+["▧","Test Report Templates","Reusable report templates."],
+["▣","Report Header & Footer","Customize report layout."],
+["✚","Custom Laboratory Logo","Add laboratory branding."],
+["📋","Test Preparation Instructions","Display test preparation guidance."],
+["◉","WhatsApp Notifications","WhatsApp notification features."],
+["✓","Test Completion Messages","Notify patients when tests are complete."],
+["📁","Patient History","Access patient history."],
+["▤","Lab Invoice & Billing","Manage laboratory billing."],
+["▦","Expense Categories","Organize expense types."],
+["💳","Expense Management","Record laboratory expenses."],
+["🏦","Laboratory Accounts","Manage laboratory accounts."],
+["⚙","Admin & User Management","Manage administrators and users."],
+["✉","User Messages","User messaging features."],
+["☁","Online & Offline Working","Online and offline workflow."],
+["⚙","Message Settings","Configure message settings."],
+["＋","Add Test","Create new laboratory tests."],
+["✎","Edit Test","Update test details."],
+["×","Delete Test","Remove tests."],
+["▧","Add Test Template","Create test templates."],
+["✎","Edit Test Template","Modify test templates."],
+["🖨","Add Test Print","Configure test printing."],
+["▣","Custom Test Printing","Customize printed test reports."],
+["▤","Test Report Formatting","Format laboratory reports."],
+["▣","Custom Lab Report Header & Footer","Customize laboratory report sections."],
+["◉","WhatsApp Message Settings","Configure WhatsApp messages."]
+];
+
+document.getElementById("featureGrid").innerHTML = features.map(f => `
+<div class="feature">
+<div class="feature-icon">${f[0]}</div>
+<h3>${f[1]}</h3>
+<p>${f[2]}</p>
+</div>
+`).join("");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
