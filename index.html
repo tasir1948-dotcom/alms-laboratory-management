@@ -508,7 +508,7 @@ const auth = getAuth(app);
 const database = getDatabase(app);
   // Add another test parameter
 document.addEventListener("click", async (event) => {
-  if (event.target.id === "addParameter") {
+  if (event.target.closest("#addParameter")) {
     const container = document.getElementById("parameterInputs");
 
     const row = document.createElement("div");
