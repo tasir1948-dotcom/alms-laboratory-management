@@ -412,7 +412,7 @@ document.getElementById("almsLogout").addEventListener("click", async () => {
   }
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   const forms = document.getElementById("authForms");
   const loggedIn = document.getElementById("almsLoggedIn");
 
