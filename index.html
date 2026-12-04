@@ -381,7 +381,36 @@ View Patient List
       </form>
     `;
 
-  } else {
+  } else if (page === "tests") {
+  labPage.innerHTML = `
+    <h2 style="color:#103b55;">Manage Laboratory Tests</h2>
+
+    <label>Test Name</label>
+    <input id="newTestName" placeholder="e.g. CBC"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Test Price (Rs)</label>
+    <input id="newTestPrice" type="number" min="0"
+      placeholder="Enter price"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Normal Range</label>
+    <input id="newTestRange" placeholder="Enter laboratory reference range"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Unit</label>
+    <input id="newTestUnit" placeholder="e.g. g/dL, mg/dL"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <button type="button" id="saveNewTest"
+      style="background:#16845b;color:white;padding:12px 22px;border:0;border-radius:6px;">
+      Save Test
+    </button>
+
+    <p id="testManageMessage"></p>
+    <div id="testManagementList"></div>
+  `;
+} else {
     const pages = {
       dashboard: "Welcome to ALMS Dashboard",
       tests: "Manage Your Laboratory Tests",
