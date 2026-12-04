@@ -443,6 +443,49 @@ const app = initializeApp(firebaseConfig);
 });
 const auth = getAuth(app);
 const database = getDatabase(app);
+  document.addEventListener("click", async (event) => {
+  const button = event.target.closest("#loadPatients");
+  if (!button) return;
+
+  const user = auth.currentUser;
+  const list = document.getElementById("patientList");
+
+  if (!user) {
+    list.textContent = "Please login first.";
+    return;
+  }
+
+  list.textContent = "Loading patients...";
+
+  try {
+    const snapshot = await get(
+      ref(database, `users/${user.uid}/patients`)
+    );
+
+    list.replaceChildren();
+
+    if (!snapshot.exists()) {
+      list.textContent = "No patients found.";
+      return;
+    }
+
+    snapshot.forEach((child) => {
+      const p = child.val();
+      const item = document.createElement("div");
+
+      item.style.cssText =
+        "padding:12px;margin:8px 0;background:#f2f8fb;border-radius:8px;";
+
+      item.textContent =
+        p.name + " | Age: " + p.age +
+        " | " + p.gender + " | " + p.phone;
+
+      list.appendChild(item);
+    });
+  } catch (error) {
+    list.textContent = "Error: " + error.message;
+  }
+});
 
 document.body.insertAdjacentHTML("afterbegin", `
 <div id="almsAuthBox" style="
