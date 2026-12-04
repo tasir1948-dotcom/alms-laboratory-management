@@ -249,8 +249,23 @@ function drawReportList(which){
   body.innerHTML=entries.map(([id,r])=>`<div class="panel" style="box-shadow:none"><div class="page-head"><div><b>${safe(r.patient?.name||"Patient")}</b><div class="muted">${safe(r.test?.name||"Test")} · ${safe(r.patient?.phone||"")}</div></div><span class="status ${r.status==="complete"?"done":""}">${r.status==="complete"?"Complete":"Pending"}</span></div>${which==="pending"?`<button class="btn small enter-report" data-id="${id}">Enter Report</button>`:`<button class="btn small view-report" data-id="${id}">View Report</button>`}</div>`).join("");
 }
 function openReportForm(id){
-  const r=allReports[id];if(!r)return;const params=r.test?.parameters||[];
-  const html=`<div class="panel"><h3>Enter Report — ${safe(r.test?.name)}</h3><p class="muted">${safe(r.patient?.name)} · Age ${safe(r.patient?.age)} · ${safe(r.patient?.gender)}</p><div id="reportFields">${params.length?params.map((p,i)=>`<div class="report-param"><div><label>${safe(p.name)}</label><div class="muted">${safe(p.unit)} · ${safe(p.range)}</div></div><input class="field result-value" data-index="${i}" placeholder="Result"><input class="field result-remark" data-index="${i}" placeholder="Remark (optional)"></div>`:`<p class="muted">No parameters in this template. Add report result below.</p>`}</div><label>Report Notes</label><textarea id="reportNotes" class="field" rows="3" placeholder="Report notes"></textarea><button class="btn green" id="saveReport" data-id="${id}">Save Complete Report</button><button class="btn gray" id="cancelReport">Cancel</button><p id="reportMessage"></p></div>`;
+  const r=allReports[id];
+  if(!r)return;
+  const params=r.test?.parameters||[];
+  const parameterHtml=params.length
+    ? params.map((p,i)=>(
+        '<div class="report-param"><div><label>'+safe(p.name)+'</label>'+
+        '<div class="muted">'+safe(p.unit)+' · '+safe(p.range)+'</div></div>'+
+        '<input class="field result-value" data-index="'+i+'" placeholder="Result">'+
+        '<input class="field result-remark" data-index="'+i+'" placeholder="Remark (optional)"></div>'
+      )).join("")
+    : '<p class="muted">No parameters in this template. Add report result below.</p>';
+  const html='<div class="panel"><h3>Enter Report — '+safe(r.test?.name)+'</h3>'+
+    '<p class="muted">'+safe(r.patient?.name)+' · Age '+safe(r.patient?.age)+' · '+safe(r.patient?.gender)+'</p>'+
+    '<div id="reportFields">'+parameterHtml+'</div>'+
+    '<label>Report Notes</label><textarea id="reportNotes" class="field" rows="3" placeholder="Report notes"></textarea>'+
+    '<button class="btn green" id="saveReport" data-id="'+id+'">Save Complete Report</button>'+
+    '<button class="btn gray" id="cancelReport">Cancel</button><p id="reportMessage"></p></div>';
   $("reportList").insertAdjacentHTML("afterbegin",html);
 }
 async function saveReport(id){
