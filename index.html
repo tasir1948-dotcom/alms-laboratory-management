@@ -300,14 +300,17 @@ document.getElementById("featureGrid").innerHTML = features.map(f => `
 `).join("");
 
 document.getElementById("year").textContent = new Date().getFullYear();
-</script>
- <script type="module">
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
-  getAuth
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-   console.log("ALMS module loaded");
 
 import {
   getDatabase
@@ -324,24 +327,107 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-console.log("Firebase app initialized");
 const auth = getAuth(app);
 const database = getDatabase(app);
 
-console.log("ALMS Firebase Connected");
-
 document.body.insertAdjacentHTML("afterbegin", `
-<div style="
-background:#d1fae5;
-color:#065f46;
-padding:15px;
-text-align:center;
-font-weight:bold;
-position:relative;
-z-index:9999;">
-ALMS Firebase Connected Successfully
+<div id="almsAuthBox" style="
+max-width:420px;margin:25px auto;padding:22px;
+background:white;border:1px solid #ddd;border-radius:12px;
+box-shadow:0 4px 15px #0001;color:#18354a;
+font-family:Arial;text-align:center;">
+
+<h2 style="margin-top:0;">ALMS Account</h2>
+<p id="authMessage">Login or create your laboratory account</p>
+
+<div id="authForms">
+<input id="almsEmail" type="email" placeholder="Email address"
+style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px;">
+
+<input id="almsPassword" type="password" placeholder="Password (minimum 6 characters)"
+style="width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px;">
+
+<button id="almsLogin" style="width:100%;padding:13px;margin-top:8px;background:#103b55;color:white;border:0;border-radius:7px;font-weight:bold;">
+Login
+</button>
+
+<button id="almsRegister" style="width:100%;padding:13px;margin-top:8px;background:#16845b;color:white;border:0;border-radius:7px;font-weight:bold;">
+Create Account
+</button>
+</div>
+
+<div id="almsLoggedIn" style="display:none;">
+<p id="almsUserEmail"></p>
+<button id="almsLogout" style="padding:12px 25px;background:#b42318;color:white;border:0;border-radius:7px;">
+Logout
+</button>
+</div>
 </div>
 `);
+
+const message = document.getElementById("authMessage");
+
+document.getElementById("almsRegister").addEventListener("click", async () => {
+  const email = document.getElementById("almsEmail").value.trim();
+  const password = document.getElementById("almsPassword").value;
+
+  if (!email || !password) {
+    message.textContent = "Please enter email and password.";
+    return;
+  }
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "Account created successfully!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("almsLogin").addEventListener("click", async () => {
+  const email = document.getElementById("almsEmail").value.trim();
+  const password = document.getElementById("almsPassword").value;
+
+  if (!email || !password) {
+    message.textContent = "Please enter email and password.";
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "Login successful!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("almsLogout").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  const forms = document.getElementById("authForms");
+  const loggedIn = document.getElementById("almsLoggedIn");
+
+  if (user) {
+    forms.style.display = "none";
+    loggedIn.style.display = "block";
+    document.getElementById("almsUserEmail").textContent =
+      "Logged in: " + user.email;
+    message.textContent = "Your account is logged in.";
+  } else {
+    forms.style.display = "block";
+    loggedIn.style.display = "none";
+    message.textContent = "Login or create your laboratory account";
+  }
+});
+
+console.log("ALMS Firebase Connected");
 </script>
+  
 </body>
 </html>
