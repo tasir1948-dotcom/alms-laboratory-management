@@ -417,6 +417,13 @@ onAuthStateChanged(auth, async (user) => {
   const loggedIn = document.getElementById("almsLoggedIn");
 
   if (user) {
+    try {
+  await set(ref(database, `users/${user.uid}/account`), {
+    email: user.email
+  });
+} catch (error) {
+  console.error("Account save error:", error);
+}
     forms.style.display = "none";
     loggedIn.style.display = "block";
     document.getElementById("almsUserEmail").textContent =
