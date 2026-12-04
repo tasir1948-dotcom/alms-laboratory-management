@@ -469,6 +469,13 @@ document.querySelector(".trust").style.display = "none";
       "Logged in: " + user.email;
     message.textContent = "Your account is logged in.";
   } else {
+    document.getElementById("labDashboard").style.display = "none";
+
+document.querySelectorAll("main > section").forEach(section => {
+  section.style.display = "";
+});
+
+document.querySelector(".trust").style.display = "";
     forms.style.display = "block";
     loggedIn.style.display = "none";
     message.textContent = "Login or create your laboratory account";
