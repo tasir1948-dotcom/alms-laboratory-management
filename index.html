@@ -350,6 +350,22 @@ function showLabPage(page) {
         <input id="patientPhone" type="tel"
           placeholder="Enter mobile number"
           style="width:100%;padding:12px;margin:8px 0 15px;">
+          <label>Search Laboratory Test</label>
+<input id="testSearch" type="text" placeholder="Search test name..."
+style="width:100%;padding:12px;margin:8px 0;">
+
+<select id="testSelect" style="width:100%;padding:12px;margin:8px 0;">
+<option value="">Select Test</option>
+<option value="CBC" data-price="0">CBC</option>
+<option value="LFT" data-price="0">LFT</option>
+<option value="RFT" data-price="0">RFT</option>
+<option value="Lipid Profile" data-price="0">Lipid Profile</option>
+</select>
+
+<p>Selected Test Price: Rs <span id="selectedTestPrice">0</span></p>
+<button type="button" id="addSelectedTest">Add Test</button>
+<div id="selectedTests"></div>
+<h3>Total: Rs <span id="testTotal">0</span></h3>
 
         <button type="submit"
           style="background:#103b55;color:white;padding:12px 25px;border:0;border-radius:6px;">
