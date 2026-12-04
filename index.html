@@ -142,6 +142,24 @@ section{padding:55px 0}
 </header>
 
 <main>
+  <div id="labDashboard" style="display:none;padding:20px;background:#f2f8fb;">
+  <h2 style="color:#103b55;">ALMS Dashboard</h2>
+  <p>Advanced Laboratory Management Software</p>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;">
+    <button onclick="showLabPage('dashboard')">Dashboard</button>
+    <button onclick="showLabPage('patients')">Patients</button>
+    <button onclick="showLabPage('tests')">Add Tests</button>
+    <button onclick="showLabPage('booking')">Test Booking</button>
+    <button onclick="showLabPage('invoice')">Invoice</button>
+    <button onclick="showLabPage('reports')">Reports</button>
+    <button onclick="showLabPage('settings')">Settings</button>
+  </div>
+
+  <div id="labPage" style="background:white;padding:20px;margin-top:15px;border-radius:10px;">
+    Welcome to ALMS Dashboard
+  </div>
+  </div>
 <section class="hero" id="home">
 <div class="container hero-grid">
 <div>
