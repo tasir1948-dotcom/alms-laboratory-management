@@ -405,6 +405,36 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+  document.addEventListener("submit", async (event) => {
+  if (event.target.id !== "patientForm") return;
+
+  event.preventDefault();
+
+  const user = auth.currentUser;
+  const msg = document.getElementById("patientMessage");
+
+  if (!user) {
+    msg.textContent = "Please login first.";
+    return;
+  }
+
+  const patient = {
+    name: document.getElementById("patientName").value.trim(),
+    age: document.getElementById("patientAge").value,
+    gender: document.getElementById("patientGender").value,
+    phone: document.getElementById("patientPhone").value.trim()
+  };
+
+  try {
+    const patientRef = push(ref(database, `users/${user.uid}/patients`));
+    await set(patientRef, patient);
+
+    msg.textContent = "Patient saved successfully!";
+    event.target.reset();
+  } catch (error) {
+    msg.textContent = "Error: " + error.message;
+  }
+});
 const auth = getAuth(app);
 const database = getDatabase(app);
 
