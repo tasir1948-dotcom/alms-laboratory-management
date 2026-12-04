@@ -381,7 +381,7 @@ View Patient List
       </form>
     `;
 
-  } else if (page === "tests") {
+} else if (page === "tests") {
   labPage.innerHTML = `
     <h2 style="color:#103b55;">Manage Laboratory Tests</h2>
 
@@ -394,13 +394,30 @@ View Patient List
       placeholder="Enter price"
       style="width:100%;padding:12px;margin:8px 0;">
 
-    <label>Normal Range</label>
-    <input id="newTestRange" placeholder="Enter laboratory reference range"
-      style="width:100%;padding:12px;margin:8px 0;">
+    <h3>Test Parameters</h3>
 
-    <label>Unit</label>
-    <input id="newTestUnit" placeholder="e.g. g/dL, mg/dL"
-      style="width:100%;padding:12px;margin:8px 0;">
+    <div id="parameterInputs">
+      <div class="parameterRow" style="border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px;">
+        <label>Parameter Name</label>
+        <input class="parameterName" placeholder="e.g. Hemoglobin"
+          style="width:100%;padding:12px;margin:8px 0;">
+
+        <label>Unit</label>
+        <input class="parameterUnit" placeholder="e.g. g/dL"
+          style="width:100%;padding:12px;margin:8px 0;">
+
+        <label>Normal Range</label>
+        <input class="parameterRange" placeholder="Enter lab's verified reference range"
+          style="width:100%;padding:12px;margin:8px 0;">
+      </div>
+    </div>
+
+    <button type="button" id="addParameter"
+      style="background:#103b55;color:white;padding:12px;border:0;border-radius:6px;">
+      + Add Another Parameter
+    </button>
+
+    <br><br>
 
     <button type="button" id="saveNewTest"
       style="background:#16845b;color:white;padding:12px 22px;border:0;border-radius:6px;">
@@ -410,6 +427,7 @@ View Patient List
     <p id="testManageMessage"></p>
     <div id="testManagementList"></div>
   `;
+} else {
 } else {
     const pages = {
       dashboard: "Welcome to ALMS Dashboard",
