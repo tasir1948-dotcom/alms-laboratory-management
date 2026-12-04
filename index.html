@@ -142,24 +142,53 @@ section{padding:55px 0}
 </header>
 
 <main>
-  <div id="labDashboard" style="display:none;padding:20px;background:#f2f8fb;">
-  <h2 style="color:#103b55;">ALMS Dashboard</h2>
-  <p>Advanced Laboratory Management Software</p>
+ <div id="labDashboard" style="display:none;padding:20px;background:#f1f5f9;min-height:100vh;font-family:Arial;">
 
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;">
+  <div style="background:#103b55;color:white;padding:18px;border-radius:12px;">
+    <h2>✚ ALMS Dashboard</h2>
+    <p>Advanced Laboratory Management Software</p>
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;">
     <button onclick="showLabPage('dashboard')">Dashboard</button>
     <button onclick="showLabPage('patients')">Patients</button>
-    <button onclick="showLabPage('tests')">Add Tests</button>
+    <button onclick="showLabPage('tests')">Laboratory</button>
     <button onclick="showLabPage('booking')">Test Booking</button>
-    <button onclick="showLabPage('invoice')">Invoice</button>
+    <button onclick="showLabPage('invoice')">Billing</button>
     <button onclick="showLabPage('reports')">Reports</button>
     <button onclick="showLabPage('settings')">Settings</button>
   </div>
 
-  <div id="labPage" style="background:white;padding:20px;margin-top:15px;border-radius:10px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;">
+    <div style="background:white;padding:20px;border-radius:12px;">
+      <p>Total Patients</p>
+      <h2 style="color:#176b91;">0</h2>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;">
+      <p>Lab Tests</p>
+      <h2 style="color:#16a58a;">0</h2>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;">
+      <p>Total Sales</p>
+      <h2 style="color:#176b91;">Rs 0</h2>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;">
+      <p>Pending Reports</p>
+      <h2 style="color:#d97706;">0</h2>
+    </div>
+  </div>
+
+  <div style="background:white;padding:20px;border-radius:12px;margin-top:18px;">
+    <h3 style="color:#103b55;">Laboratory Overview</h3>
+    <p style="color:#718391;margin-top:10px;">Your laboratory activity will appear here.</p>
+    <div style="height:12px;background:#e5edf2;border-radius:10px;margin-top:18px;"></div>
+  </div>
+
+  <div id="labPage" style="background:white;padding:20px;margin-top:18px;border-radius:12px;">
     Welcome to ALMS Dashboard
   </div>
-  </div>
+
+</div>
 <section class="hero" id="home">
 <div class="container hero-grid">
 <div>
