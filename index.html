@@ -449,6 +449,13 @@ onAuthStateChanged(auth, async (user) => {
   const loggedIn = document.getElementById("almsLoggedIn");
 
   if (user) {
+    document.getElementById("labDashboard").style.display = "block";
+
+document.querySelectorAll("main > section").forEach(section => {
+  section.style.display = "none";
+});
+
+document.querySelector(".trust").style.display = "none";
     try {
   await set(ref(database, `users/${user.uid}/account`), {
     email: user.email
