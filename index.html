@@ -318,20 +318,61 @@ document.getElementById("featureGrid").innerHTML = features.map(f => `
 `).join("");
 
 document.getElementById("year").textContent = new Date().getFullYear();
-  function showLabPage(page) {
-  const pages = {
-    dashboard: "Welcome to ALMS Dashboard",
-    patients: "Patient Registration",
-    tests: "Add & Manage Laboratory Tests",
-    booking: "Test Booking",
-    invoice: "Billing & Invoice",
-    reports: "Laboratory Reports",
-    settings: "Laboratory Settings"
-  };
+ 
+function showLabPage(page) {
+  const labPage = document.getElementById("labPage");
 
-  document.getElementById("labPage").innerHTML =
-    "<h2 style='color:#103b55'>" + pages[page] + "</h2>";
+  if (page === "patients") {
+    labPage.innerHTML = `
+      <h2 style="color:#103b55">Patient Registration</h2>
+
+      <form id="patientForm">
+        <label>Patient Name</label>
+        <input id="patientName" type="text" required
+          placeholder="Enter patient name"
+          style="width:100%;padding:12px;margin:8px 0 15px;">
+
+        <label>Age</label>
+        <input id="patientAge" type="number" min="0" required
+          placeholder="Enter age"
+          style="width:100%;padding:12px;margin:8px 0 15px;">
+
+        <label>Gender</label>
+        <select id="patientGender" required
+          style="width:100%;padding:12px;margin:8px 0 15px;">
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+
+        <label>Mobile Number</label>
+        <input id="patientPhone" type="tel"
+          placeholder="Enter mobile number"
+          style="width:100%;padding:12px;margin:8px 0 15px;">
+
+        <button type="submit"
+          style="background:#103b55;color:white;padding:12px 25px;border:0;border-radius:6px;">
+          Save Patient
+        </button>
+        <p id="patientMessage"></p>
+      </form>
+    `;
+
+  } else {
+    const pages = {
+      dashboard: "Welcome to ALMS Dashboard",
+      tests: "Add & Manage Laboratory Tests",
+      booking: "Test Booking",
+      invoice: "Billing & Invoice",
+      reports: "Laboratory Reports",
+      settings: "Laboratory Settings"
+    };
+
+    labPage.innerHTML = "<h2>" + (pages[page] || "ALMS") + "</h2>";
   }
+  }
+      
   </script>
 
 <script type="module">
