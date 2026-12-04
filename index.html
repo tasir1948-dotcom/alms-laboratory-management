@@ -459,6 +459,64 @@ const app = initializeApp(firebaseConfig);
 });
 const auth = getAuth(app);
 const database = getDatabase(app);
+  const testPrices = {
+  "CBC": 0,
+  "LFT": 0,
+  "RFT": 0,
+  "Lipid Profile": 0
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const search = document.getElementById("testSearch");
+  const select = document.getElementById("testSelect");
+  const addButton = document.getElementById("addSelectedTest");
+  const list = document.getElementById("selectedTests");
+  const priceText = document.getElementById("selectedTestPrice");
+  const totalText = document.getElementById("testTotal");
+
+  if (!search || !select || !addButton || !list) return;
+
+  search.addEventListener("input", () => {
+    const word = search.value.toLowerCase();
+    Array.from(select.options).forEach(option => {
+      if (option.value) {
+        option.hidden = !option.value.toLowerCase().includes(word);
+      }
+    });
+  });
+
+  select.addEventListener("change", () => {
+    priceText.textContent = testPrices[select.value] ?? 0;
+  });
+
+  let selected = [];
+
+  addButton.addEventListener("click", () => {
+    const name = select.value;
+
+    if (!name) {
+      alert("Please select a test first.");
+      return;
+    }
+
+    if (selected.some(test => test.name === name)) {
+      alert("This test is already added.");
+      return;
+    }
+
+    selected.push({ name, price: testPrices[name] });
+    list.innerHTML = selected.map(test =>
+      `<p>${test.name} — Rs ${test.price}</p>`
+    ).join("");
+
+    totalText.textContent = selected.reduce(
+      (sum, test) => sum + test.price, 0
+    );
+
+    select.value = "";
+    priceText.textContent = "0";
+  });
+});
   document.addEventListener("click", async (event) => {
   const button = event.target.closest("#loadPatients");
   if (!button) return;
