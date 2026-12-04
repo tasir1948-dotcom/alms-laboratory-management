@@ -506,6 +506,102 @@ const app = initializeApp(firebaseConfig);
 });
 const auth = getAuth(app);
 const database = getDatabase(app);
+  // Add another test parameter
+document.addEventListener("click", async (event) => {
+  if (event.target.id === "addParameter") {
+    const container = document.getElementById("parameterInputs");
+
+    const row = document.createElement("div");
+    row.className = "parameterRow";
+    row.style.cssText = "border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px;";
+
+    row.innerHTML = `
+      <label>Parameter Name</label>
+      <input class="parameterName" placeholder="e.g. RBC"
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Unit</label>
+      <input class="parameterUnit" placeholder="e.g. million/µL"
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Normal Range</label>
+      <input class="parameterRange" placeholder="Enter verified range"
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <button type="button" class="removeParameter"
+        style="background:#b83232;color:white;padding:8px;border:0;border-radius:5px;">
+        Remove Parameter
+      </button>
+    `;
+
+    container.appendChild(row);
+  }
+
+  if (event.target.classList.contains("removeParameter")) {
+    event.target.closest(".parameterRow").remove();
+  }
+
+  if (event.target.id === "saveNewTest") {
+    const user = auth.currentUser;
+    const msg = document.getElementById("testManageMessage");
+
+    if (!user) {
+      msg.textContent = "Please login first.";
+      return;
+    }
+
+    const name = document.getElementById("newTestName").value.trim();
+    const price = Number(document.getElementById("newTestPrice").value);
+
+    const parameters = Array.from(
+      document.querySelectorAll("#parameterInputs .parameterRow")
+    ).map(row => ({
+      name: row.querySelector(".parameterName").value.trim(),
+      unit: row.querySelector(".parameterUnit").value.trim(),
+      range: row.querySelector(".parameterRange").value.trim()
+    }));
+
+    if (!name || document.getElementById("newTestPrice").value === "" || price < 0) {
+      msg.textContent = "Please enter test name and valid price.";
+      return;
+    }
+
+    if (parameters.some(p => !p.name || !p.unit || !p.range)) {
+      msg.textContent = "Please complete all parameter fields.";
+      return;
+    }
+
+    try {
+      const testRef = push(ref(database, `users/${user.uid}/tests`));
+
+      await set(testRef, {
+        name: name,
+        price: price,
+        parameters: parameters
+      });
+
+      msg.textContent = "Test saved successfully!";
+      document.getElementById("newTestName").value = "";
+      document.getElementById("newTestPrice").value = "";
+
+      document.getElementById("parameterInputs").innerHTML = `
+        <div class="parameterRow" style="border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px;">
+          <label>Parameter Name</label>
+          <input class="parameterName" placeholder="e.g. Hemoglobin"
+            style="width:100%;padding:12px;margin:8px 0;">
+          <label>Unit</label>
+          <input class="parameterUnit" placeholder="e.g. g/dL"
+            style="width:100%;padding:12px;margin:8px 0;">
+          <label>Normal Range</label>
+          <input class="parameterRange" placeholder="Enter verified range"
+            style="width:100%;padding:12px;margin:8px 0;">
+        </div>
+      `;
+    } catch (error) {
+      msg.textContent = "Error: " + error.message;
+    }
+  }
+});
   const testPrices = {
   "CBC": 0,
   "LFT": 0,
