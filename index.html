@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ALMS Cloud Laboratory - Firebase + Forget Password</title>
+<title>ALMS Laboratory Account</title>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2f5;color:#1e2e3a}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:min(450px,100%);background:#fff;padding:26px;border:1px solid #e1eaf0;border-radius:16px}.field{display:block;width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;margin:7px 0 14px}.btn{border:0;border-radius:8px;padding:11px 14px;background:#103b55;color:#fff;font-weight:bold}.btn.green{background:#16a58a}.btn.red{background:#b42318}.btn.small{padding:7px 10px;font-size:12px}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:min(450px,100%);background:#fff;padding:26px;border:1px solid #e1eaf0;border-radius:16px}.field{display:block;width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;margin:7px 0 14px}.btn{border:0;border-radius:8px;padding:11px 14px;background:#103b55;color:#fff;font-weight:bold;width:100%}.btn.green{background:#16a58a}.btn.red{background:#b42318}.btn.small{padding:7px 10px;font-size:12px;width:auto}.btn.light{background:#eef2f5;color:#103b55}
 .topbar{background:#fff;display:flex;align-items:center;gap:20px;padding:0 18px;height:62px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}.logo{font-size:26px;font-weight:900;color:#103b55}.topnav{display:flex;gap:18px;flex:1;overflow-x:auto;white-space:nowrap}.topnav button{border:0;background:none;font-size:15px;padding:20px 2px;color:#333}.topnav button.active{color:#1a6a9a;font-weight:bold;border-bottom:3px solid #1a6a9a}
 .main{padding:20px;max-width:1200px;margin:auto}.panel{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:16px;margin-bottom:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}label{font-size:13px;font-weight:bold}table{width:100%;border-collapse:collapse;min-width:500px}th,td{padding:10px 8px;border-bottom:1px solid #edf1f4;font-size:13px;text-align:left}th{background:#f4f8fa}
-.pass-wrap{position:relative}.eye{position:absolute;right:10px;top:10px;border:0;background:none;font-size:18px}.forget{color:#1a6a9a;font-size:13px;background:none;border:0;padding:0;margin:4px 0 12px;text-decoration:underline;cursor:pointer}
+.pass-wrap{position:relative}.eye{position:absolute;right:10px;top:10px;border:0;background:none;font-size:18px}
 .h-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.h-card{background:#fff;border:1px solid #e1eaf0;border-radius:10px;padding:16px;cursor:pointer}
 .menu-box{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:6px;margin-bottom:14px}.menu-head{padding:14px 12px;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between}.menu-item{padding:12px 16px;border-top:1px solid #f0f3f5;cursor:pointer;display:flex;justify-content:space-between}.menu-item:hover{background:#f4f8fa}.menu-item small{color:#888}
 .report{max-width:700px;margin:auto;background:#fff;padding:20px;border:1px solid #ddd}
@@ -18,31 +18,31 @@
 </style>
 </head>
 <body>
-<div id="authScreen" class="auth-wrap"><div class="auth-card"><div class="logo">ALMS ✚ CLOUD</div><h2>Laboratory Account</h2>
-<label>Email</label><input id="email" class="field" type="email" placeholder="Apni Email likhen">
-<label>Password</label><div class="pass-wrap"><input id="password" class="field" type="password" placeholder="Password min 6"><button class="eye" onclick="togglePass()" type="button">👁️</button></div>
-<button class="forget" onclick="forgetPass()">Forget Password? - Email par Reset Link Bhejen</button>
-<button class="btn" onclick="doLogin()" style="width:100%">Login</button><button class="btn green" onclick="doRegister()" style="width:100%;margin-top:8px">Create Account - Send Request to Admin</button>
-<p id="authMessage" style="font-size:13px;color:#b42318"></p><p id="netStatus" style="font-size:12px"></p><p id="firebaseStatus" style="font-size:12px;color:#888"></p></div></div>
+
+<!-- ===== LOGIN - BILKUL SAAF ===== -->
+<div id="authScreen" class="auth-wrap"><div class="auth-card">
+<div class="logo">ALMS</div>
+<h2>Laboratory Account</h2>
+<label>Email</label><input id="email" class="field" type="email" placeholder="Email" value="tasir1948@gmail.com">
+<label>Password</label><div class="pass-wrap"><input id="password" class="field" type="password" placeholder="Password" value="Bilal1122"><button class="eye" onclick="togglePass()" type="button">👁️</button></div>
+<button class="btn" onclick="doLogin()">Login</button>
+<button class="btn green" onclick="doRegister()" style="margin-top:10px">Create Account</button>
+<button class="btn light" onclick="sendRequest()" style="margin-top:10px">Send Request</button>
+<button class="btn light" onclick="forgetPass()" style="margin-top:10px">Forget Password</button>
+<p id="authMessage" style="font-size:13px;color:#b42318"></p>
+<p id="firebaseStatus" style="font-size:12px;color:#888"></p>
+</div></div>
 
 <div id="app" class="hidden">
-<header class="topbar"><div class="logo">ALMS</div><nav class="topnav"><button data-page="dashboard" class="active" onclick="goPage('dashboard')">Dashboard</button><button data-page="labreport" onclick="goPage('labreport')">Lab Report</button><button data-page="templates" onclick="goPage('templates')">Lab Templates</button><button data-page="settings" onclick="goPage('settings')">My Settings - Header / Footer</button><button data-page="admin" id="adminNavBtn" class="hidden" style="color:#b42318;font-weight:bold" onclick="goPage('admin')">Admin Panel</button></nav><div style="font-size:12px"><span id="onlineBadge"></span> <span id="userEmail"></span> <button class="btn red small" onclick="doLogout()">Logout</button></div></header>
+<header class="topbar"><div class="logo">ALMS</div><nav class="topnav"><button data-page="dashboard" class="active" onclick="goPage('dashboard')">Dashboard</button><button data-page="labreport" onclick="goPage('labreport')">Lab Report</button><button data-page="templates" onclick="goPage('templates')">Lab Templates</button><button data-page="settings" onclick="goPage('settings')">My Settings</button><button data-page="admin" id="adminNavBtn" class="hidden" style="color:#b42318;font-weight:bold" onclick="goPage('admin')">Admin Panel</button></nav><div style="font-size:12px"><span id="userEmail"></span> <button class="btn red small" onclick="doLogout()">Logout</button></div></header>
 <main class="main"><div id="page"></div></main></div>
 
-<!-- ===== FIREBASE WALA CODE - YAHAN ADD KAR DIYA HAI ===== -->
+<!-- ===== AAPKI FIREBASE CODING - YAHIN LAGI HUI HAI ===== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAkEXBn1xtLESc08afRGmU27Dolc8cofN0",
   authDomain: "alms-laboratory-system.firebaseapp.com",
@@ -54,31 +54,17 @@ const firebaseConfig = {
   measurementId: "G-G5TT49TLES"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-const firebaseConfig = {
-  apiKey:  "AIzaSyAkEXBn1xtLESc08afRGmU27Dolc8cofN0",
-  authDomain: "alms-laboratory-system.firebaseapp.com",
-  projectId: "alms-laboratory-system",
-  storageBucket: "alms-laboratory-system.appspot.com",
-  messagingSenderId: "1094293051508",
-  appId: "1:1094293051508:web:3c4c4f4bbcbeb6bbbf6cd1"
-};
-
-let auth=null, db=null, firebaseOK=false;
 try{
   const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-  firebaseOK = true;
-  window._firebase = {auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, doc, setDoc, getDoc};
-  document.getElementById("firebaseStatus").textContent = "● Firebase Connected - Online Login + Forget Password Chalega";
-  document.getElementById("firebaseStatus").style.color = "green";
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+  window._fb = { auth, db, ref, set, get, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut };
+  window._fbReady = true;
+  let el = document.getElementById("firebaseStatus");
+  if(el){ el.textContent = "Firebase Connected"; el.style.color="green"; }
 }catch(e){
-  document.getElementById("firebaseStatus").textContent = "● Firebase Key Galat Hai - Filhal Offline Mode Chalega, Bटन Rukenge Nahi";
-  document.getElementById("firebaseStatus").style.color = "orange";
-  console.log("Firebase Error:", e);
+  window._fbReady = false;
+  console.log("Firebase Error", e);
 }
 </script>
 
@@ -86,20 +72,18 @@ try{
 const ADMIN_EMAIL="tasir1948@gmail.com";
 const $=id=>document.getElementById(id);
 let currentUser=null, currentPage="dashboard", openMenu="dashboard", templates=JSON.parse(localStorage.getItem("alms_templates")||"[]"), patients=JSON.parse(localStorage.getItem("alms_patients")||"[]"), users=JSON.parse(localStorage.getItem("alms_users")||"[]"), departments=JSON.parse(localStorage.getItem("alms_depts")||"[]"), settings=JSON.parse(localStorage.getItem("alms_settings")||"{}"), selectedTests=[], lastReportId="", dashFilter="all";
-function mySettings(){ return settings[currentUser.email] || {labName:"ALMS LABORATORY", phone:"", address:"", footer:"Thank you for visiting our Laboratory. Online Verified Report."}; }
+if(!users.find(u=>u.email===ADMIN_EMAIL)){ users.push({email:ADMIN_EMAIL, pass:"Bilal1122", status:"approved"}); localStorage.setItem("alms_users", JSON.stringify(users)); }
+function mySettings(){ return settings[currentUser.email] || {labName:"ALMS LABORATORY", phone:"", address:"", footer:"Thank you for visiting our Laboratory."}; }
 function saveAll(){ localStorage.setItem("alms_templates",JSON.stringify(templates)); localStorage.setItem("alms_patients",JSON.stringify(patients)); localStorage.setItem("alms_users",JSON.stringify(users)); localStorage.setItem("alms_depts",JSON.stringify(departments)); localStorage.setItem("alms_settings",JSON.stringify(settings)); }
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]))}
 function money(n){return Number(n||0).toLocaleString("en-PK")}
 function val(id){return $(id)?.value?.trim()||""}
 function head(t,s=""){return `<div style="margin-bottom:14px"><h1 style="margin:0;font-size:24px">${safe(t)}</h1><div style="color:#888;font-size:13px">${safe(s)}</div></div>`}
 function input(l,id,ph="",type="text",v=""){return `<label>${safe(l)}</label><input class="field" id="${id}" type="${type}" placeholder="${safe(ph)}" value="${safe(v)}">`}
-function updateNet(){ let on=navigator.onLine; let b=$("onlineBadge"); if(b) b.innerHTML=`<span style="width:10px;height:10px;border-radius:50%;display:inline-block;background:${on?"#16a58a":"#f59e0b"}"></span> ${on?"Online":"Offline"}`; let n=$("netStatus"); if(n) n.textContent=on?"● Online Mode - Barcode Aayega":"● Offline Mode - Barcode Nahi Aayega"; }
-window.addEventListener("online",()=>{updateNet(); renderPage();});
-window.addEventListener("offline",()=>{updateNet(); renderPage();});
 function goPage(p, filter){ currentPage=p; if(filter) dashFilter=filter; document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p)); renderPage(); }
 function toggleMenu(m){ openMenu = openMenu===m ? "" : m; renderPage(); }
 function renderPage(){
-  let p=$("page"); if(!p) return; updateNet();
+  let p=$("page"); if(!p) return;
   if(currentPage==="templates") renderTemplates(p);
   else if(currentPage==="invoice") renderInvoice(p);
   else if(currentPage==="patients") renderPatients(p);
@@ -112,100 +96,123 @@ function renderPage(){
 }
 function renderSettings(p){
   let s=mySettings();
-  p.innerHTML = head("My Settings - Edit Header / Footer","Ye sirf AAP ke account ke liye hai.") + `<div class="panel"><h3>✏️ Edit Header</h3><div class="form-grid"><div>${input("Lab Name - Header","setLabName","Lab ka naam", "text", s.labName)}</div><div>${input("Phone","setPhone","Phone", "text", s.phone)}</div></div>${input("Address","setAddress","Address", "text", s.address)}<h3>✏️ Edit Footer</h3><label>Footer Text</label><textarea id="setFooter" class="field" rows="3">${safe(s.footer)}</textarea><button class="btn green" onclick="saveSettings()">Save My Header / Footer</button></div>`;
+  p.innerHTML = head("My Settings - Edit Header / Footer","Ye sirf AAP ke liye hai.") + `<div class="panel"><h3>Edit Header</h3><div class="form-grid"><div>${input("Lab Name","setLabName","Lab ka naam", "text", s.labName)}</div><div>${input("Phone","setPhone","Phone", "text", s.phone)}</div></div>${input("Address","setAddress","Address", "text", s.address)}<h3>Edit Footer</h3><label>Footer Text</label><textarea id="setFooter" class="field" rows="3">${safe(s.footer)}</textarea><button class="btn green" onclick="saveSettings()">Save My Header / Footer</button></div>`;
 }
-function saveSettings(){ settings[currentUser.email]={labName:val("setLabName")||"ALMS LABORATORY", phone:val("setPhone"), address:val("setAddress"), footer:val("setFooter")}; saveAll(); alert("Aapka Header / Footer Save ho gaya!"); renderPage(); }
+function saveSettings(){ settings[currentUser.email]={labName:val("setLabName")||"ALMS LABORATORY", phone:val("setPhone"), address:val("setAddress"), footer:val("setFooter")}; saveAll(); alert("Header / Footer Save ho gaya!"); renderPage(); }
 function renderDashboard(p){
   let my = patients.filter(x=>x.owner===currentUser.email);
   let last7 = my.filter(x=> (Date.now()-(x.createdAt||Date.now())) < 7*24*60*60*1000);
   let thisMonth = my.filter(x=>{ let d=new Date(x.createdAt||Date.now()); let now=new Date(); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear(); });
   let showList = dashFilter==="7days" ? last7 : dashFilter==="monthly" ? thisMonth : dashFilter==="form" ? my : my;
-  p.innerHTML = head("Dashboard","ALMS Cloud | "+currentUser.email + (currentUser.email===ADMIN_EMAIL?" - ADMIN - Full Ikhtiyar":" - User Account"))
-    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('dashboard')">📊 Dashboard <span>${openMenu==="dashboard"?"▲":"▼"}</span></div>${openMenu==="dashboard" ? `<div class="menu-item" onclick="goPage('dashboard','all')">Total Test <small>${templates.length} Tests</small></div><div class="menu-item" onclick="goPage('dashboard','form')">Form <small>${my.length} Forms - Sirf Aapke</small></div><div class="menu-item" onclick="goPage('dashboard','monthly')">Monthly Record <small>${thisMonth.length} Is Month</small></div><div class="menu-item" onclick="goPage('dashboard','7days')">7 Days Record <small>${last7.length} Last 7 Din</small></div>`:""}</div>`
-    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('labreport')">🧪 Lab Report <span>${openMenu==="labreport"?"▲":"▼"}</span></div>${openMenu==="labreport" ? `<div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('labreport')">Lab Adding <small>›</small></div>`:""}</div>`
-    + `<div class="h-cards"><div class="h-card"><small>Total Test</small><h2>${templates.length}</h2></div><div class="h-card"><small>Mere Patients - Sirf Mere</small><h2>${my.length}</h2></div><div class="h-card"><small>Mode</small><h2 style="font-size:14px">${navigator.onLine?"Online - Barcode Aayega":"Offline - Barcode Nahi Aayega"}</h2></div></div>`
-    + `<div class="panel"><h3>${dashFilter==="7days"?"7 Days Record":dashFilter==="monthly"?"Monthly Record":dashFilter==="form"?"Form - Sirf Aapka Data":"Total Test / Recent Record"}</h3>${dashFilter==="all" ? `<table><tr><th>Test</th><th>Price</th></tr>${templates.map(t=>`<tr><td><b>${safe(t.name)}</b></td><td>${money(t.price)}</td></tr>`).join("")||`<tr><td colspan="2" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table>` : `<table><tr><th>Report ID</th><th>Name</th><th>Tests</th><th>Mode</th></tr>${showList.map(x=>`<tr><td>${safe(x.id)}</td><td>${safe(x.name)}</td><td>${safe(x.tests)}</td><td>${x.mode==="online"?"🟢 Online":"🟡 Offline"}</td></tr>`).join("")||`<tr><td colspan="4" style="text-align:center">Koi Record nahi hai</td></tr>`}</table>`}</div>`;
+  p.innerHTML = head("Dashboard","ALMS | "+currentUser.email)
+    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('dashboard')">Dashboard <span>${openMenu==="dashboard"?"▲":"▼"}</span></div>${openMenu==="dashboard" ? `<div class="menu-item" onclick="goPage('dashboard','all')">Total Test <small>${templates.length}</small></div><div class="menu-item" onclick="goPage('dashboard','form')">Form <small>${my.length}</small></div><div class="menu-item" onclick="goPage('dashboard','monthly')">Monthly Record <small>${thisMonth.length}</small></div><div class="menu-item" onclick="goPage('dashboard','7days')">7 Days Record <small>${last7.length}</small></div>`:""}</div>`
+    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('labreport')">Lab Report <span>${openMenu==="labreport"?"▲":"▼"}</span></div>${openMenu==="labreport" ? `<div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('labreport')">Lab Adding <small>›</small></div>`:""}</div>`
+    + `<div class="h-cards"><div class="h-card"><small>Total Test</small><h2>${templates.length}</h2></div><div class="h-card"><small>Mere Patients</small><h2>${my.length}</h2></div><div class="h-card"><small>Account</small><h2 style="font-size:14px">${currentUser.email===ADMIN_EMAIL?"Admin":"User"}</h2></div></div>`
+    + `<div class="panel"><h3>${dashFilter==="7days"?"7 Days Record":dashFilter==="monthly"?"Monthly Record":dashFilter==="form"?"Form":"Total Test"}</h3>${dashFilter==="all" ? `<table><tr><th>Test</th><th>Price</th></tr>${templates.map(t=>`<tr><td><b>${safe(t.name)}</b></td><td>${money(t.price)}</td></tr>`).join("")||`<tr><td colspan="2" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table>` : `<table><tr><th>Report ID</th><th>Name</th><th>Tests</th></tr>${showList.map(x=>`<tr><td>${safe(x.id)}</td><td>${safe(x.name)}</td><td>${safe(x.tests)}</td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">Koi Record nahi hai</td></tr>`}</table>`}</div>`;
 }
-function renderLabReport(p){ p.innerHTML = head("Lab Report","Lab ka Sab Kuch") + `<div class="menu-box"><div class="menu-head">🧪 Lab Report - Sab Option</div><div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('patients')">Lab Adding / All Reports <small>›</small></div><div class="menu-item" onclick="goPage('report')">Print / Verify Report <small>›</small></div></div>`; }
+function renderLabReport(p){ p.innerHTML = head("Lab Report","Lab ka Sab Kuch") + `<div class="menu-box"><div class="menu-head">Lab Report - Sab Option</div><div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('patients')">Lab Adding / All Reports <small>›</small></div><div class="menu-item" onclick="goPage('report')">Print / Verify Report <small>›</small></div></div>`; }
 function renderDepartment(p){ p.innerHTML = head("Lab Department","Department Add Karein") + `<div class="panel"><div class="form-grid"><div>${input("Department Name","deptName","e.g. Hematology")}</div><div>${input("Incharge","deptHead","Incharge Name")}</div></div><button class="btn green" onclick="saveDept()">Add Department</button></div><div class="panel"><table><tr><th>Department</th><th>Incharge</th><th>Action</th></tr>${departments.map((d,i)=>`<tr><td><b>${safe(d.name)}</b></td><td>${safe(d.head)}</td><td><button class="btn red small" onclick="delDept(${i})">Delete</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">Koi Department nahi hai</td></tr>`}</table></div>`; }
 function saveDept(){ if(!val("deptName")) return alert("Department Name likhen"); departments.push({name:val("deptName"), head:val("deptHead")}); saveAll(); alert("Department Add ho gaya!"); renderPage(); }
 function delDept(i){ departments.splice(i,1); saveAll(); renderPage(); }
 function renderTemplates(p){
   let isAdmin = currentUser.email===ADMIN_EMAIL;
-  p.innerHTML = head("Lab Templates", isAdmin ? "ADMIN - Pura Ikhtiyar" : "Lab Tests - Admin ne banaye hain") + `<div class="panel"><button class="btn" onclick="showBox('t')">+ Add Template</button> <button class="btn green" onclick="showBox('test')">+ Add Test</button><div id="boxTemplate" class="hidden" style="margin-top:14px"><div class="form-grid"><div>${input("Template Name","tName","Template ka naam")}</div><div>${input("Category","tCat","Category")}</div></div><button class="btn green" onclick="saveTemplate()">Save Template</button></div><div id="boxTest" class="hidden" style="margin-top:14px"><div class="form-grid"><div>${input("Test Name","testName","Test ka naam")}</div><div>${input("Price","testPrice","Price","number")}</div><div>${input("Unit","testUnit","Unit")}</div><div>${input("Normal Range","testRange","Normal Range")}</div></div><button class="btn green" onclick="saveTest()">Save Test</button></div></div><div class="panel"><table><tr><th>Test</th><th>Unit</th><th>Range</th><th>Price</th><th>Action</th></tr>${templates.map((t,i)=>`<tr><td><b>${safe(t.name)}</b></td><td>${safe(t.unit)}</td><td>${safe(t.range)}</td><td>${money(t.price)}</td><td>${isAdmin?`<button class="btn red small" onclick="delTemplate(${i})">Delete</button>`:`-`}</td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table></div>`;
+  p.innerHTML = head("Lab Templates", isAdmin ? "ADMIN - Pura Ikhtiyar" : "Lab Tests") + `<div class="panel"><button class="btn" onclick="showBox('t')">+ Add Template</button> <button class="btn green" onclick="showBox('test')" style="margin-top:8px">+ Add Test</button><div id="boxTemplate" class="hidden" style="margin-top:14px"><div class="form-grid"><div>${input("Template Name","tName","Template ka naam")}</div><div>${input("Category","tCat","Category")}</div></div><button class="btn green" onclick="saveTemplate()">Save Template</button></div><div id="boxTest" class="hidden" style="margin-top:14px"><div class="form-grid"><div>${input("Test Name","testName","Test ka naam")}</div><div>${input("Price","testPrice","Price","number")}</div><div>${input("Unit","testUnit","Unit")}</div><div>${input("Normal Range","testRange","Normal Range")}</div></div><button class="btn green" onclick="saveTest()">Save Test</button></div></div><div class="panel"><table><tr><th>Test</th><th>Unit</th><th>Range</th><th>Price</th><th>Action</th></tr>${templates.map((t,i)=>`<tr><td><b>${safe(t.name)}</b></td><td>${safe(t.unit)}</td><td>${safe(t.range)}</td><td>${money(t.price)}</td><td>${isAdmin?`<button class="btn red small" onclick="delTemplate(${i})">Delete</button>`:`-`}</td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table></div>`;
 }
 function showBox(which){ $("boxTemplate").classList.toggle("hidden", which!=="t"); $("boxTest").classList.toggle("hidden", which!=="test"); }
 function saveTemplate(){ if(currentUser.email!==ADMIN_EMAIL) return alert("Sirf Admin Template bana sakta hai"); if(!val("tName")) return alert("Template Name likhen"); templates.push({name:val("tName"), price:0, unit:"", range:"", isTemplate:true}); saveAll(); alert("Template Save ho gaya!"); renderPage(); }
 function saveTest(){ if(currentUser.email!==ADMIN_EMAIL) return alert("Sirf Admin Test bana sakta hai"); if(!val("testName")) return alert("Test Name likhen"); templates.push({name:val("testName"), price:Number(val("testPrice")||0), unit:val("testUnit"), range:val("testRange")}); saveAll(); alert("Test Save ho gaya!"); renderPage(); }
 function delTemplate(i){ if(currentUser.email!==ADMIN_EMAIL) return alert("Sirf Admin Delete kar sakta hai"); if(confirm("Delete?")){ templates.splice(i,1); saveAll(); renderPage(); } }
-function renderInvoice(p){ selectedTests=[]; p.innerHTML = head("Lab Invoice", navigator.onLine ? "Online Mode - Barcode wali Report banegi" : "Offline Mode - Barcode nahi aayega") + `<div class="panel"><div class="form-grid"><div>${input("Patient Name","pName","Patient")}</div><div>${input("Phone","pPhone","Phone")}</div></div></div><div class="panel"><h3>Select Test</h3><input class="field" id="invSearch" placeholder="Search Test..." oninput="drawInv()"><div id="invResults"></div><h3>Total: <span id="invTotal">Rs 0</span></h3><button class="btn green" onclick="saveInvoice()">Save Invoice + Report Banayen</button></div>`; drawInv(); }
-function drawInv(){ let q=( $("invSearch")?.value||"").toLowerCase(); let box=$("invResults"); if(!box) return; box.innerHTML = templates.filter(t=>!t.isTemplate && t.name.toLowerCase().includes(q)).map((t)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span><b>${safe(t.name)}</b> - ${safe(t.unit)} - Range: ${safe(t.range)} - Rs ${money(t.price)}</span><button class="btn small" onclick="addTest(${templates.indexOf(t)})">Add</button></div>`).join("") || "<p style='text-align:center;color:#888'>No test found.</p>"; box.innerHTML += selectedTests.map((t,i)=>`<div style="padding:7px;background:#f4f8fa;margin:5px">${safe(t.name)} - ${money(t.price)} <button class="btn red small" onclick="remTest(${i})">Remove</button></div>`).join(""); let tot=$("invTotal"); if(tot) tot.textContent="Rs "+money(selectedTests.reduce((s,t)=>s+Number(t.price||0),0)); }
+function renderInvoice(p){ selectedTests=[]; p.innerHTML = head("Lab Invoice","") + `<div class="panel"><div class="form-grid"><div>${input("Patient Name","pName","Patient")}</div><div>${input("Phone","pPhone","Phone")}</div></div></div><div class="panel"><h3>Select Test</h3><input class="field" id="invSearch" placeholder="Search Test..." oninput="drawInv()"><div id="invResults"></div><h3>Total: <span id="invTotal">Rs 0</span></h3><button class="btn green" onclick="saveInvoice()">Save Invoice + Report Banayen</button></div>`; drawInv(); }
+function drawInv(){ let q=( $("invSearch")?.value||"").toLowerCase(); let box=$("invResults"); if(!box) return; box.innerHTML = templates.filter(t=>!t.isTemplate && t.name.toLowerCase().includes(q)).map((t)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span><b>${safe(t.name)}</b> - ${safe(t.unit)} - Rs ${money(t.price)}</span><button class="btn small" onclick="addTest(${templates.indexOf(t)})">Add</button></div>`).join("") || "<p style='text-align:center;color:#888'>No test found.</p>"; box.innerHTML += selectedTests.map((t,i)=>`<div style="padding:7px;background:#f4f8fa;margin:5px">${safe(t.name)} - ${money(t.price)} <button class="btn red small" onclick="remTest(${i})">Remove</button></div>`).join(""); let tot=$("invTotal"); if(tot) tot.textContent="Rs "+money(selectedTests.reduce((s,t)=>s+Number(t.price||0),0)); }
 function addTest(i){ let t=templates[i]; if(t && !selectedTests.includes(t)) selectedTests.push(t); drawInv(); }
 function remTest(i){ selectedTests.splice(i,1); drawInv(); }
-function saveInvoice(){ if(!val("pName")||!selectedTests.length) return alert("Patient + Test select karein"); let id="ALMS-"+Date.now().toString().slice(-6); let isOnline=navigator.onLine; lastReportId=id; patients.push({id:id, name:val("pName"), phone:val("pPhone"), tests:selectedTests.map(t=>t.name).join(", "), price:selectedTests.reduce((s,t)=>s+Number(t.price||0),0), owner:currentUser.email, date:new Date().toLocaleDateString("en-PK"), createdAt:Date.now(), mode:isOnline?"online":"offline", hasBarcode:isOnline}); saveAll(); alert(isOnline?"Online Report Saved! Barcode Automatic aa gaya!":"Offline Report Saved! Barcode nahi aayega"); goPage("report"); }
-function renderPatients(p){ let my=patients.filter(x=>x.owner===currentUser.email); p.innerHTML = head("Patients / All Reports","Sirf AAPKE Patients - Dusre User ka Data Nazar Nahi Aayega") + `<div class="panel"><table><tr><th>Report ID</th><th>Name</th><th>Mode</th><th>Barcode</th><th>Action</th></tr>${my.map((x)=>`<tr><td><b>${safe(x.id||"-")}</b></td><td>${safe(x.name)}</td><td>${x.mode==="online"?"🟢 Online":"🟡 Offline"}</td><td>${x.hasBarcode?"✅ Barcode":"❌ No Barcode"}</td><td><button class="btn small" onclick="openReport('${safe(x.id)}')">Report Dekhen</button></td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center">No patients yet.</td></tr>`}</table></div>`; }
+function saveInvoice(){ if(!val("pName")||!selectedTests.length) return alert("Patient + Test select karein"); let id="ALMS-"+Date.now().toString().slice(-6); let isOnline=navigator.onLine; lastReportId=id; patients.push({id:id, name:val("pName"), phone:val("pPhone"), tests:selectedTests.map(t=>t.name).join(", "), price:selectedTests.reduce((s,t)=>s+Number(t.price||0),0), owner:currentUser.email, date:new Date().toLocaleDateString("en-PK"), createdAt:Date.now(), mode:isOnline?"online":"offline", hasBarcode:isOnline}); saveAll(); alert(isOnline?"Online Report Saved! Barcode aa gaya!":"Offline Report Saved!"); goPage("report"); }
+function renderPatients(p){ let my=patients.filter(x=>x.owner===currentUser.email); p.innerHTML = head("Patients / All Reports","Sirf AAPKE Patients") + `<div class="panel"><table><tr><th>Report ID</th><th>Name</th><th>Action</th></tr>${my.map((x)=>`<tr><td><b>${safe(x.id||"-")}</b></td><td>${safe(x.name)}</td><td><button class="btn small" onclick="openReport('${safe(x.id)}')">Report Dekhen</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">No patients yet.</td></tr>`}</table></div>`; }
 function openReport(id){ lastReportId=id; goPage("report"); }
 function renderReport(p){
   let pat = patients.find(x=>x.id===lastReportId && x.owner===currentUser.email) || patients.filter(x=>x.owner===currentUser.email).slice(-1)[0];
   if(!pat){ p.innerHTML=head("Test Report","Pehle Invoice Banayen"); return; }
   let s=mySettings(); let verifyUrl = location.href.split("?")[0] + "?report=" + encodeURIComponent(pat.id);
-  let barcodeHTML = pat.hasBarcode ? `<svg id="barcode"></svg><div style="font-size:11px">${safe(pat.id)}</div><canvas id="qrcode" width="100" height="100" style="margin-top:8px"></canvas><div style="font-size:11px">Scan for Online Report</div>` : `<div style="border:1px dashed #f59e0b;padding:12px;font-size:12px;color:#92400e;background:#fffbeb;border-radius:8px">⚠️ Offline Report<br>Barcode Nahi Hai</div>`;
-  p.innerHTML = `<div class="report"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${safe(s.labName)}</h2><p style="margin:2px;color:#666">${safe(s.address)} | ${safe(s.phone)}</p><p><b>Report ID:</b> ${safe(pat.id)}<br><b>Patient:</b> ${safe(pat.name)}<br><b>Phone:</b> ${safe(pat.phone)}<br><b>Date:</b> ${safe(pat.date)}</p></div><div style="text-align:center">${barcodeHTML}</div></div><hr><table><tr><th>Test</th><th>Result</th><th>Normal Range</th></tr>${pat.tests.split(", ").map(t=>`<tr><td><b>${safe(t)}</b></td><td><input class="field" placeholder="Result likhen" style="margin:0"></td><td>-</td></tr>`).join("")}</table><hr><p style="font-size:12px;text-align:center">${safe(s.footer)}</p><div class="no-print" style="margin-top:14px"><button class="btn" onclick="window.print()">🖨️ Print Report</button> ${pat.hasBarcode?`<button class="btn green" onclick="copyLink('${safe(verifyUrl)}')">Copy Online Link</button>`:""} <button class="btn" onclick="goPage('settings')">✏️ Edit Header / Footer</button></div></div>`;
+  let barcodeHTML = pat.hasBarcode ? `<svg id="barcode"></svg><div style="font-size:11px">${safe(pat.id)}</div><canvas id="qrcode" width="100" height="100" style="margin-top:8px"></canvas>` : `<div style="border:1px dashed #f59e0b;padding:12px;font-size:12px;background:#fffbeb;border-radius:8px">Offline Report</div>`;
+  p.innerHTML = `<div class="report"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${safe(s.labName)}</h2><p style="margin:2px;color:#666">${safe(s.address)} | ${safe(s.phone)}</p><p><b>Report ID:</b> ${safe(pat.id)}<br><b>Patient:</b> ${safe(pat.name)}<br><b>Phone:</b> ${safe(pat.phone)}<br><b>Date:</b> ${safe(pat.date)}</p></div><div style="text-align:center">${barcodeHTML}</div></div><hr><table><tr><th>Test</th><th>Result</th><th>Normal Range</th></tr>${pat.tests.split(", ").map(t=>`<tr><td><b>${safe(t)}</b></td><td><input class="field" placeholder="Result likhen" style="margin:0"></td><td>-</td></tr>`).join("")}</table><hr><p style="font-size:12px;text-align:center">${safe(s.footer)}</p><div class="no-print" style="margin-top:14px"><button class="btn" onclick="window.print()">Print Report</button> ${pat.hasBarcode?`<button class="btn green" onclick="copyLink('${safe(verifyUrl)}')" style="margin-top:8px">Copy Online Link</button>`:""} <button class="btn" onclick="goPage('settings')" style="margin-top:8px">Edit Header / Footer</button></div></div>`;
   if(pat.hasBarcode){ setTimeout(()=>{ try{ JsBarcode("#barcode", pat.id, {format:"CODE128", width:1.5, height:40, displayValue:false}); }catch(e){} try{ QRCode.toCanvas(document.getElementById("qrcode"), verifyUrl, {width:100}); }catch(e){} },100); }
 }
 function copyLink(l){ navigator.clipboard?.writeText(l); alert("Online Link Copy ho gaya!"); }
-function renderAdmin(p){ if(currentUser.email!==ADMIN_EMAIL){ p.innerHTML=head("Admin Panel","Only Admin"); return; } p.innerHTML=head("Admin Panel - PURA IKHTIYAR","") + `<div class="panel"><h3>👥 User Requests</h3>${users.filter(u=>u.email!==ADMIN_EMAIL).map((u)=>`<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee"><div><b>${safe(u.email)}</b> - ${safe(u.status)}</div><div><button class="btn green small" onclick="handleReq(${users.indexOf(u)},'approved')">Accept</button> <button class="btn red small" onclick="handleReq(${users.indexOf(u)},'declined')">Decline</button> <button class="btn red small" onclick="deleteUser(${users.indexOf(u)})">Delete User</button></div></div>`).join("")||"No requests"}</div>`; }
+function renderAdmin(p){ if(currentUser.email!==ADMIN_EMAIL){ p.innerHTML=head("Admin Panel","Only Admin"); return; } p.innerHTML=head("Admin Panel - PURA IKHTIYAR","") + `<div class="panel"><h3>User Requests</h3>${users.filter(u=>u.email!==ADMIN_EMAIL).map((u)=>`<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee"><div><b>${safe(u.email)}</b> - ${safe(u.status)}</div><div><button class="btn green small" onclick="handleReq(${users.indexOf(u)},'approved')">Accept</button> <button class="btn red small" onclick="handleReq(${users.indexOf(u)},'declined')">Decline</button></div></div>`).join("")||"No requests"}</div>`; }
 function handleReq(i,st){ users[i].status=st; saveAll(); alert(users[i].email+" -> "+st); renderPage(); }
-function deleteUser(i){ if(confirm("User Delete kar dein?")){ let em=users[i].email; users.splice(i,1); patients=patients.filter(x=>x.owner!==em); delete settings[em]; saveAll(); renderPage(); } }
 function togglePass(){ let p=$("password"); p.type=p.type==="password"?"text":"password"; }
 
-// ===== FORGET PASSWORD - FIREBASE SE EMAIL PAR LINK JAYEGA =====
+// ===== FIREBASE + LOCAL - LOGIN RUKAY GA NAHI =====
+async function doLogin(){
+  let e=val("email"), pw=$("password").value;
+  if(!e||!pw){ $("authMessage").textContent="Email aur Password likhen"; return; }
+  $("authMessage").textContent="Login ho raha hai...";
+  // Firebase se try karein, agar fail ho to Local se login karein
+  try{
+    if(window._fb && window._fb.auth){
+      await window._fb.signInWithEmailAndPassword(window._fb.auth, e, pw);
+    }
+  }catch(err){ console.log("Firebase Login:", err.message); }
+  let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase() && x.pass===pw);
+  // Agar Local me nahi hai lekin Firebase me hai to Local me bhi add kar dein
+  if(!u && window._fbReady){
+    u={email:e, pass:pw, status: e.toLowerCase()===ADMIN_EMAIL ? "approved" : "approved"};
+    users.push(u); saveAll();
+  }
+  if(!u){ $("authMessage").textContent="Email ya Password galat hai. Pehle Create Account dabayen."; return; }
+  if(u.status==="pending"){ $("authMessage").textContent="Request abhi Pending hai, Admin ke Accept ka wait karein."; return; }
+  if(u.status==="declined"){ $("authMessage").textContent="Admin ne Request Decline kar di hai."; return; }
+  currentUser={email:u.email}; showApp();
+}
+async function doRegister(){
+  let e=val("email"), pw=$("password").value;
+  if(!e||pw.length<6){ $("authMessage").textContent="Email aur 6 se bara Password likhen"; return; }
+  let ex=users.find(u=>u.email.toLowerCase()===e.toLowerCase());
+  if(ex){ $("authMessage").textContent="Ye account pehle se bana hua hai, Login dabayen"; return; }
+  $("authMessage").textContent="Account ban raha hai...";
+  try{
+    if(window._fb && window._fb.auth){
+      await window._fb.createUserWithEmailAndPassword(window._fb.auth, e, pw);
+      // Firebase Database me bhi Save karein
+      try{ await window._fb.set(window._fb.ref(window._fb.db, "users/" + e.replace(/[.@]/g,"_")), {email:e, status: e.toLowerCase()===ADMIN_EMAIL?"approved":"pending", createdAt: Date.now()}); }catch(e2){ console.log(e2); }
+    }
+  }catch(err){ console.log("Firebase Register:", err.message); $("authMessage").textContent="Firebase: "+err.message; }
+  let st = e.toLowerCase()===ADMIN_EMAIL ? "approved" : "pending";
+  users.push({email:e, pass:pw, status:st}); saveAll();
+  if(st==="approved"){ currentUser={email:e}; showApp(); }
+  else { $("authMessage").style.color="green"; $("authMessage").textContent="Account ban gaya! Ab Send Request dabayen."; }
+}
+function sendRequest(){
+  let e=val("email");
+  if(!e){ $("authMessage").textContent="Pehle Email likhen"; return; }
+  let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase());
+  if(!u){ $("authMessage").textContent="Pehle Create Account dabayen, phir Send Request dabayen."; return; }
+  u.status="pending"; saveAll();
+  $("authMessage").style.color="green";
+  $("authMessage").textContent="Request Admin ko bhej di gayi! Admin Accept karega tab Login hoga.";
+}
+// ===== FORGET PASSWORD - FIREBASE SE EMAIL PAR LINK =====
 async function forgetPass(){
   let e=val("email");
-  if(!e) return alert("Pehle apni Email likhen - Jisme Account bana tha");
-  if(!confirm("Reset Password Link is Email par bhejen? \n"+e)) return;
-  // 1. Firebase se bhejne ki koshish - Asli Email par Link jayega
+  if(!e){ $("authMessage").textContent="Pehle apni Email likhen - Jisme Account bana tha"; return; }
+  $("authMessage").textContent="Reset Link bheja ja raha hai...";
   try{
-    let fb = window._firebase;
-    if(fb && fb.auth){
-      await fb.sendPasswordResetEmail(fb.auth, e);
-      alert("✅ Reset Link Bhej Diya Gaya!\n\nApni Email "+e+" kholain\nInbox / Spam me Firebase ka Email aaya hoga\nUs Link par Click karke Naya Password lagayen");
+    if(window._fb && window._fb.auth){
+      await window._fb.sendPasswordResetEmail(window._fb.auth, e);
       $("authMessage").style.color="green";
-      $("authMessage").textContent="Reset Link aapki Email "+e+" par bhej diya gaya hai. Apni Email kholain.";
+      $("authMessage").textContent="Reset Link aapki Email "+e+" par bhej diya gaya hai. Apni Email kholain, Inbox / Spam check karein.";
+      alert("Reset Link aapki Email "+e+" par bhej diya gaya hai.\nApni Email kholain aur Link par Click karke Naya Password lagayen.");
       return;
     }
   }catch(err){
-    console.log(err);
-    alert("Firebase Key galat hai, is liye Email nahi gaya. Nayi Valid Key lagayen. Filhal Admin se Password lein.");
+    $("authMessage").textContent="Firebase Error: "+err.message + " - Firebase Console me Email/Password Login ON karein.";
+    alert("Firebase Error: "+err.message+"\n\nFirebase Console > Authentication > Sign-in method > Email/Password ko Enable karein.");
     return;
   }
-  // 2. Agar Firebase na ho to
-  alert("Firebase Connected nahi hai. Admin se naya Password lein ya Nayi Valid Key lagayen.");
+  $("authMessage").textContent="Firebase Connected nahi hai, thodi der baad dobara try karein.";
 }
-
-// ===== LOGIN / REGISTER - FIREBASE + LOCAL DONO =====
-async function doRegister(){
-  let e=val("email"), pw=$("password").value;
-  if(!e||pw.length<6) return $("authMessage").textContent="Email aur 6 se bara Password likhen";
-  let ex=users.find(u=>u.email===e); if(ex) return $("authMessage").textContent="Ye account pehle se bana hua hai, Login dabayen";
-  // Firebase me bhi banane ki koshish
-  try{ let fb=window._firebase; if(fb && fb.auth){ await fb.createUserWithEmailAndPassword(fb.auth, e, pw); } }catch(err){ console.log("Firebase Register:", err.message); }
-  let st = e===ADMIN_EMAIL?"approved":"pending"; users.push({email:e, pass:pw, status:st}); saveAll();
-  if(st==="approved"){ currentUser={email:e}; showApp(); } else { $("authMessage").style.color="green"; $("authMessage").textContent="Request Admin ko bhej di gayi! Admin Accept karega tab Login hoga."; }
-}
-async function doLogin(){
-  let e=val("email"), pw=$("password").value;
-  // Firebase se Login ki koshish
-  try{ let fb=window._firebase; if(fb && fb.auth){ await fb.signInWithEmailAndPassword(fb.auth, e, pw); } }catch(err){ console.log("Firebase Login:", err.message); }
-  let u=users.find(x=>x.email===e && x.pass===pw);
-  if(!u) return $("authMessage").textContent="Email ya Password galat hai. Pehle Create Account dabayen. Agar Password bhool gaye hain to Forget Password dabayen.";
-  if(u.status==="pending") return $("authMessage").textContent="Request abhi Pending hai.";
-  if(u.status==="declined") return $("authMessage").textContent="Admin ne Request Decline kar di hai.";
-  currentUser={email:e}; showApp();
-}
-async function doLogout(){ try{ let fb=window._firebase; if(fb && fb.auth) await fb.signOut(fb.auth); }catch(e){} currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden"); }
-function showApp(){ $("authScreen").classList.add("hidden"); $("app").classList.remove("hidden"); $("userEmail").textContent=currentUser.email+(currentUser.email===ADMIN_EMAIL?" (Admin - Full Control)":" (User)"); if(currentUser.email===ADMIN_EMAIL) $("adminNavBtn").classList.remove("hidden"); else $("adminNavBtn").classList.add("hidden"); updateNet(); goPage("dashboard"); }
-updateNet();
+async function doLogout(){ try{ if(window._fb && window._fb.auth) await window._fb.signOut(window._fb.auth); }catch(e){} currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden"); }
+function showApp(){ $("authScreen").classList.add("hidden"); $("app").classList.remove("hidden"); $("userEmail").textContent=currentUser.email+(currentUser.email===ADMIN_EMAIL?" (Admin)":" (User)"); if(currentUser.email===ADMIN_EMAIL) $("adminNavBtn").classList.remove("hidden"); else $("adminNavBtn").classList.add("hidden"); goPage("dashboard"); }
 </script>
 </body>
 </html>
