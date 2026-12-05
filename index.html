@@ -27,30 +27,20 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, deleteDoc, onSnapshot, query, orderBy, updateDoc, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, deleteDoc, onSnapshot, query, updateDoc, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// 👇 AAPKI CONFIG - MAINE PEHLE SE DAAL DI HAI 👇
 const firebaseConfig = {
-  apiKey: "AIzaSyAkEXBn1xtLESc08afRGmU27Dolc8cofN0",
+  apiKey: "AIzaSyAkEXBn1xtLESc08afRGmU27DoIc8coFN0",
   authDomain: "alms-laboratory-system.firebaseapp.com",
   databaseURL: "https://alms-laboratory-system-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "alms-laboratory-system",
   storageBucket: "alms-laboratory-system.firebasestorage.app",
   messagingSenderId: "22790097309",
-  appId: "1:22790097309:web:99199b2774855231c38774",
+  appId: "1:22790097309:web:99199b2774855231c387774",
   measurementId: "G-G5TT49TLES"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -65,8 +55,6 @@ function head(t,s=""){return `<div style="margin-bottom:14px"><h1 style="margin:
 function input(l,id,ph="",type="text"){return `<label>${safe(l)}</label><input class="field" id="${id}" type="${type}" placeholder="${safe(ph)}">`}
 function nav(p){currentPage=p;document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));renderPage()}
 
-// --- REALTIME: Admin ka Template sab mobiles me ---
-// Jab Admin Template banayega, ye onSnapshot sab ke mobile me usi waqt update kar dega
 onSnapshot(collection(db,"shared_templates"), snap=>{
   templates={};
   snap.forEach(d=> templates[d.id]={id:d.id, ...d.data()});
@@ -135,14 +123,13 @@ async function renderAdmin(p){
 }
 window.handleReq = async (email,st)=>{ await updateDoc(doc(db,"users",email), {status:st}); alert(email+" -> "+st); renderPage(); };
 
-// AUTH
 $("togglePass").onclick=()=>{let p=$("password"); p.type=p.type==="password"?"text":"password";};
-$("forgetBtn").onclick=async()=>{ let e=val("email"); if(!e) return alert("Pehle Email likhen"); try{ await sendPasswordResetEmail(auth,e); alert("Password reset link Email par bhej di gayi hai. Inbox check karein."); }catch(err){ alert(err.message); } };
+$("forgetBtn").onclick=async()=>{ let e=val("email"); if(!e) return alert("Pehle Email likhen"); try{ await sendPasswordResetEmail(auth,e); alert("Password reset link Email par bhej di gayi hai."); }catch(err){ alert(err.message); } };
 $("registerBtn").onclick=async()=>{
   try{
     let e=val("email"), pw=$("password").value;
-    if(e===ADMIN_EMAIL){ let c=await createUserWithEmailAndPassword(auth,e,pw); await setDoc(doc(db,"users",e),{email:e,status:"approved",createdAt:Date.now()}); return; }
-    let cred=await createUserWithEmailAndPassword(auth,e,pw);
+    if(e===ADMIN_EMAIL){ await createUserWithEmailAndPassword(auth,e,pw); await setDoc(doc(db,"users",e),{email:e,status:"approved",createdAt:Date.now()}); return; }
+    await createUserWithEmailAndPassword(auth,e,pw);
     await setDoc(doc(db,"users",e),{email:e,status:"pending",createdAt:Date.now()});
     $("authMessage").style.color="green"; $("authMessage").textContent="Request Admin ko bhej di gayi! Admin Accept karega tab Login hoga.";
     await signOut(auth);
@@ -151,7 +138,7 @@ $("registerBtn").onclick=async()=>{
 $("loginBtn").onclick=async()=>{
   try{
     let e=val("email"), pw=$("password").value;
-    let cred=await signInWithEmailAndPassword(auth,e,pw);
+    await signInWithEmailAndPassword(auth,e,pw);
     if(e!==ADMIN_EMAIL){
       let snap=await getDoc(doc(db,"users",e));
       let st=snap.data()?.status;
@@ -165,7 +152,6 @@ document.querySelectorAll("[data-page]").forEach(b=> b.addEventListener("click",
 
 onAuthStateChanged(auth, async (user)=>{
   if(user){
-    // Agar user ka doc nahi hai to bana do (purane users ke liye)
     let snap=await getDoc(doc(db,"users",user.email));
     if(!snap.exists() && user.email!==ADMIN_EMAIL) await setDoc(doc(db,"users",user.email),{email:user.email,status:"pending",createdAt:Date.now()});
     currentUser=user;
