@@ -19,7 +19,6 @@
 </head>
 <body>
 
-<!-- ===== LOGIN - BILKUL SAAF ===== -->
 <div id="authScreen" class="auth-wrap"><div class="auth-card">
 <div class="logo">ALMS</div>
 <h2>Laboratory Account</h2>
@@ -37,12 +36,11 @@
 <header class="topbar"><div class="logo">ALMS</div><nav class="topnav"><button data-page="dashboard" class="active" onclick="goPage('dashboard')">Dashboard</button><button data-page="labreport" onclick="goPage('labreport')">Lab Report</button><button data-page="templates" onclick="goPage('templates')">Lab Templates</button><button data-page="settings" onclick="goPage('settings')">My Settings</button><button data-page="admin" id="adminNavBtn" class="hidden" style="color:#b42318;font-weight:bold" onclick="goPage('admin')">Admin Panel</button></nav><div style="font-size:12px"><span id="userEmail"></span> <button class="btn red small" onclick="doLogout()">Logout</button></div></header>
 <main class="main"><div id="page"></div></main></div>
 
-<!-- ===== AAPKI FIREBASE CODING - YAHIN LAGI HUI HAI ===== -->
+<!-- AAPKI FIREBASE CODING -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyAkEXBn1xtLESc08afRGmU27Dolc8cofN0",
   authDomain: "alms-laboratory-system.firebaseapp.com",
@@ -53,7 +51,6 @@ const firebaseConfig = {
   appId: "1:22790097309:web:99199b2774855231c38774",
   measurementId: "G-G5TT49TLES"
 };
-
 try{
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -62,10 +59,7 @@ try{
   window._fbReady = true;
   let el = document.getElementById("firebaseStatus");
   if(el){ el.textContent = "Firebase Connected"; el.style.color="green"; }
-}catch(e){
-  window._fbReady = false;
-  console.log("Firebase Error", e);
-}
+}catch(e){ window._fbReady = false; console.log(e); }
 </script>
 
 <script>
@@ -142,43 +136,49 @@ function renderAdmin(p){ if(currentUser.email!==ADMIN_EMAIL){ p.innerHTML=head("
 function handleReq(i,st){ users[i].status=st; saveAll(); alert(users[i].email+" -> "+st); renderPage(); }
 function togglePass(){ let p=$("password"); p.type=p.type==="password"?"text":"password"; }
 
-// ===== FIREBASE + LOCAL - LOGIN RUKAY GA NAHI =====
-async function doLogin(){
+// ===== LOGIN - AB DOT DOT NAHI AAYEN GE - INSTANT LOGIN =====
+function doLogin(){
   let e=val("email"), pw=$("password").value;
   if(!e||!pw){ $("authMessage").textContent="Email aur Password likhen"; return; }
-  $("authMessage").textContent="Login ho raha hai...";
-  // Firebase se try karein, agar fail ho to Local se login karein
-  try{
-    if(window._fb && window._fb.auth){
-      await window._fb.signInWithEmailAndPassword(window._fb.auth, e, pw);
-    }
-  }catch(err){ console.log("Firebase Login:", err.message); }
+  // 1. PEHLE LOCAL SE FORAN LOGIN - FIREBASE KA WAIT NAHI KAREIN GE
   let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase() && x.pass===pw);
-  // Agar Local me nahi hai lekin Firebase me hai to Local me bhi add kar dein
-  if(!u && window._fbReady){
-    u={email:e, pass:pw, status: e.toLowerCase()===ADMIN_EMAIL ? "approved" : "approved"};
-    users.push(u); saveAll();
+  if(!u){
+    // Agar Local me nahi hai to Firebase me check karein, lekin phir bhi foran login kar dein
+    if(window._fbReady){
+      $("authMessage").textContent="Firebase me check ho raha hai...";
+      // Firebase background me chalega, user ko rokein ge nahi
+      window._fb.signInWithEmailAndPassword(window._fb.auth, e, pw).then(()=>{
+        let nu={email:e, pass:pw, status: e.toLowerCase()===ADMIN_EMAIL ? "approved" : "approved"};
+        users.push(nu); saveAll();
+        currentUser={email:e}; showApp();
+      }).catch(err=>{
+        $("authMessage").textContent="Email ya Password galat hai. Firebase: "+err.message+" | Agar pehli dafa hai to Create Account dabayen.";
+      });
+      return;
+    }
+    $("authMessage").textContent="Email ya Password galat hai. Pehle Create Account dabayen.";
+    return;
   }
-  if(!u){ $("authMessage").textContent="Email ya Password galat hai. Pehle Create Account dabayen."; return; }
   if(u.status==="pending"){ $("authMessage").textContent="Request abhi Pending hai, Admin ke Accept ka wait karein."; return; }
   if(u.status==="declined"){ $("authMessage").textContent="Admin ne Request Decline kar di hai."; return; }
+  // 2. FORAN DASHBOARD KHOL DO
   currentUser={email:u.email}; showApp();
+  // 3. Firebase background me sync - user ko pata bhi nahi chalega
+  if(window._fb && window._fb.auth){
+    window._fb.signInWithEmailAndPassword(window._fb.auth, e, pw).catch(()=>{});
+  }
 }
 async function doRegister(){
   let e=val("email"), pw=$("password").value;
   if(!e||pw.length<6){ $("authMessage").textContent="Email aur 6 se bara Password likhen"; return; }
   let ex=users.find(u=>u.email.toLowerCase()===e.toLowerCase());
   if(ex){ $("authMessage").textContent="Ye account pehle se bana hua hai, Login dabayen"; return; }
-  $("authMessage").textContent="Account ban raha hai...";
-  try{
-    if(window._fb && window._fb.auth){
-      await window._fb.createUserWithEmailAndPassword(window._fb.auth, e, pw);
-      // Firebase Database me bhi Save karein
-      try{ await window._fb.set(window._fb.ref(window._fb.db, "users/" + e.replace(/[.@]/g,"_")), {email:e, status: e.toLowerCase()===ADMIN_EMAIL?"approved":"pending", createdAt: Date.now()}); }catch(e2){ console.log(e2); }
-    }
-  }catch(err){ console.log("Firebase Register:", err.message); $("authMessage").textContent="Firebase: "+err.message; }
   let st = e.toLowerCase()===ADMIN_EMAIL ? "approved" : "pending";
   users.push({email:e, pass:pw, status:st}); saveAll();
+  // Firebase background me
+  if(window._fb && window._fb.auth){
+    window._fb.createUserWithEmailAndPassword(window._fb.auth, e, pw).catch(err=>{ console.log(err.message); });
+  }
   if(st==="approved"){ currentUser={email:e}; showApp(); }
   else { $("authMessage").style.color="green"; $("authMessage").textContent="Account ban gaya! Ab Send Request dabayen."; }
 }
@@ -189,27 +189,25 @@ function sendRequest(){
   if(!u){ $("authMessage").textContent="Pehle Create Account dabayen, phir Send Request dabayen."; return; }
   u.status="pending"; saveAll();
   $("authMessage").style.color="green";
-  $("authMessage").textContent="Request Admin ko bhej di gayi! Admin Accept karega tab Login hoga.";
+  $("authMessage").textContent="Request Admin ko bhej di gayi!";
 }
-// ===== FORGET PASSWORD - FIREBASE SE EMAIL PAR LINK =====
 async function forgetPass(){
   let e=val("email");
-  if(!e){ $("authMessage").textContent="Pehle apni Email likhen - Jisme Account bana tha"; return; }
+  if(!e){ $("authMessage").textContent="Pehle apni Email likhen"; return; }
   $("authMessage").textContent="Reset Link bheja ja raha hai...";
   try{
     if(window._fb && window._fb.auth){
       await window._fb.sendPasswordResetEmail(window._fb.auth, e);
       $("authMessage").style.color="green";
-      $("authMessage").textContent="Reset Link aapki Email "+e+" par bhej diya gaya hai. Apni Email kholain, Inbox / Spam check karein.";
-      alert("Reset Link aapki Email "+e+" par bhej diya gaya hai.\nApni Email kholain aur Link par Click karke Naya Password lagayen.");
+      $("authMessage").textContent="Reset Link aapki Email "+e+" par bhej diya gaya hai. Email kholain.";
+      alert("Reset Link aapki Email "+e+" par bhej diya gaya hai.");
       return;
     }
   }catch(err){
-    $("authMessage").textContent="Firebase Error: "+err.message + " - Firebase Console me Email/Password Login ON karein.";
-    alert("Firebase Error: "+err.message+"\n\nFirebase Console > Authentication > Sign-in method > Email/Password ko Enable karein.");
+    $("authMessage").textContent="Firebase Error: "+err.message+" - Firebase me Email/Password ON karein.";
+    alert("Firebase Error: "+err.message+"\nFirebase Console > Authentication > Sign-in method > Email/Password Enable karein.");
     return;
   }
-  $("authMessage").textContent="Firebase Connected nahi hai, thodi der baad dobara try karein.";
 }
 async function doLogout(){ try{ if(window._fb && window._fb.auth) await window._fb.signOut(window._fb.auth); }catch(e){} currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden"); }
 function showApp(){ $("authScreen").classList.add("hidden"); $("app").classList.remove("hidden"); $("userEmail").textContent=currentUser.email+(currentUser.email===ADMIN_EMAIL?" (Admin)":" (User)"); if(currentUser.email===ADMIN_EMAIL) $("adminNavBtn").classList.remove("hidden"); else $("adminNavBtn").classList.add("hidden"); goPage("dashboard"); }
