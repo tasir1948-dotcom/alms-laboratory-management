@@ -26,16 +26,23 @@
 <button class="btn green" onclick="doRegister()" style="margin-top:10px">Create Account</button>
 <button class="btn light" onclick="sendRequest()" style="margin-top:10px">Send Request</button>
 <button class="btn light" onclick="forgetPass()" style="margin-top:10px">Forget Password</button>
-<p id="authMessage" style="font-size:13px;color:#b42318"></p>
+<button class="btn light" onclick="fixLogin()" style="margin-top:10px;border:1px dashed #b42318;color:#b42318">Login Nahi Ho Raha? Yahan Click Karein - Reset</button>
+<p id="authMessage" style="font-size:13px;color:#b42318;white-space:pre-wrap"></p>
 </div></div>
 <div id="app" class="hidden">
 <header class="topbar"><div class="logo">ALMS</div><nav class="topnav"><button data-page="dashboard" class="active" onclick="goPage('dashboard')">Dashboard</button><button data-page="labreport" onclick="goPage('labreport')">Lab Report</button><button data-page="templates" onclick="goPage('templates')">Lab Templates</button><button data-page="settings" onclick="goPage('settings')">My Settings</button><button data-page="admin" id="adminNavBtn" class="hidden" style="color:#b42318;font-weight:bold" onclick="goPage('admin')">Admin Panel</button></nav><div style="font-size:12px"><span id="userEmail"></span> <button class="btn red small" onclick="doLogout()">Logout</button></div></header>
 <main class="main"><div id="page"></div></main></div>
 <script>
 const ADMIN_EMAIL="tasir1948@gmail.com";
+const ADMIN_PASS="Bilal1122";
 const $=id=>document.getElementById(id);
-let currentUser=null, currentPage="dashboard", openMenu="dashboard", templates=JSON.parse(localStorage.getItem("alms_templates")||"[]"), patients=JSON.parse(localStorage.getItem("alms_patients")||"[]"), users=JSON.parse(localStorage.getItem("alms_users")||"[]"), departments=JSON.parse(localStorage.getItem("alms_depts")||"[]"), settings=JSON.parse(localStorage.getItem("alms_settings")||"{}"), selectedTests=[], lastReportId="", dashFilter="all";
-if(!users.find(u=>u.email===ADMIN_EMAIL)){ users.push({email:ADMIN_EMAIL, pass:"Bilal1122", status:"approved"}); localStorage.setItem("alms_users", JSON.stringify(users)); }
+let currentUser=null, currentPage="dashboard", openMenu="dashboard", templates=[], patients=[], users=[], departments=[], settings={}, selectedTests=[], lastReportId="", dashFilter="all";
+try{ templates=JSON.parse(localStorage.getItem("alms_templates")||"[]"); patients=JSON.parse(localStorage.getItem("alms_patients")||"[]"); users=JSON.parse(localStorage.getItem("alms_users")||"[]"); departments=JSON.parse(localStorage.getItem("alms_depts")||"[]"); settings=JSON.parse(localStorage.getItem("alms_settings")||"{}"); }catch(e){ templates=[]; patients=[]; users=[]; departments=[]; settings={}; }
+// ADMIN KO HAMESHA APPROVED RAKHEN - PURANA PENDING DATA FIX KAR DO
+let adminUser = users.find(u=>u.email.toLowerCase()===ADMIN_EMAIL);
+if(!adminUser){ users.push({email:ADMIN_EMAIL, pass:ADMIN_PASS, status:"approved"}); }
+else { adminUser.pass=ADMIN_PASS; adminUser.status="approved"; }
+localStorage.setItem("alms_users", JSON.stringify(users));
 function mySettings(){ return settings[currentUser.email] || {labName:"ALMS LABORATORY", phone:"", address:"", footer:"Thank you for visiting our Laboratory."}; }
 function saveAll(){ localStorage.setItem("alms_templates",JSON.stringify(templates)); localStorage.setItem("alms_patients",JSON.stringify(patients)); localStorage.setItem("alms_users",JSON.stringify(users)); localStorage.setItem("alms_depts",JSON.stringify(departments)); localStorage.setItem("alms_settings",JSON.stringify(settings)); }
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]))}
@@ -63,7 +70,6 @@ function renderSettings(p){
 }
 function saveSettings(){ settings[currentUser.email]={labName:val("setLabName")||"ALMS LABORATORY", phone:val("setPhone"), address:val("setAddress"), footer:val("setFooter")}; saveAll(); alert("Save ho gaya!"); renderPage(); }
 function renderDashboard(p){
-  // SIRF APNA DATA - DUSRE USER KA DATA NAHI AAYEGA
   let my = patients.filter(x=>x.owner===currentUser.email);
   let last7 = my.filter(x=> (Date.now()-(x.createdAt||Date.now())) < 7*24*60*60*1000);
   let thisMonth = my.filter(x=>{ let d=new Date(x.createdAt||Date.now()); let now=new Date(); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear(); });
@@ -91,7 +97,7 @@ function drawInv(){ let q=( $("invSearch")?.value||"").toLowerCase(); let box=$(
 function addTest(i){ let t=templates[i]; if(t && !selectedTests.includes(t)) selectedTests.push(t); drawInv(); }
 function remTest(i){ selectedTests.splice(i,1); drawInv(); }
 function saveInvoice(){ if(!val("pName")||!selectedTests.length) return alert("Patient + Test select karein"); let id="ALMS-"+Date.now().toString().slice(-6); let isOnline=navigator.onLine; lastReportId=id; patients.push({id:id, name:val("pName"), phone:val("pPhone"), tests:selectedTests.map(t=>t.name).join(", "), price:selectedTests.reduce((s,t)=>s+Number(t.price||0),0), owner:currentUser.email, date:new Date().toLocaleDateString("en-PK"), createdAt:Date.now(), mode:isOnline?"online":"offline", hasBarcode:isOnline}); saveAll(); alert("Report Save ho gaya!"); goPage("report"); }
-function renderPatients(p){ let my=patients.filter(x=>x.owner===currentUser.email); p.innerHTML = head("Patients / All Reports","Sirf AAPKE Patients - Dusre ka Data Nahi") + `<div class="panel"><table><tr><th>Report ID</th><th>Name</th><th>Action</th></tr>${my.map((x)=>`<tr><td><b>${safe(x.id||"-")}</b></td><td>${safe(x.name)}</td><td><button class="btn small" onclick="openReport('${safe(x.id)}')">Report Dekhen</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">No patients yet.</td></tr>`}</table></div>`; }
+function renderPatients(p){ let my=patients.filter(x=>x.owner===currentUser.email); p.innerHTML = head("Patients / All Reports","Sirf AAPKE Patients") + `<div class="panel"><table><tr><th>Report ID</th><th>Name</th><th>Action</th></tr>${my.map((x)=>`<tr><td><b>${safe(x.id||"-")}</b></td><td>${safe(x.name)}</td><td><button class="btn small" onclick="openReport('${safe(x.id)}')">Report Dekhen</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">No patients yet.</td></tr>`}</table></div>`; }
 function openReport(id){ lastReportId=id; goPage("report"); }
 function renderReport(p){
   let pat = patients.find(x=>x.id===lastReportId && x.owner===currentUser.email) || patients.filter(x=>x.owner===currentUser.email).slice(-1)[0];
@@ -105,17 +111,28 @@ function copyLink(l){ navigator.clipboard?.writeText(l); alert("Online Link Copy
 function renderAdmin(p){ if(currentUser.email!==ADMIN_EMAIL){ p.innerHTML=head("Admin Panel","Only Admin"); return; } p.innerHTML=head("Admin Panel - PURA IKHTIYAR","") + `<div class="panel"><h3>User Requests</h3>${users.filter(u=>u.email!==ADMIN_EMAIL).map((u)=>`<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee"><div><b>${safe(u.email)}</b> - ${safe(u.status)}</div><div><button class="btn green small" onclick="handleReq(${users.indexOf(u)},'approved')">Accept</button> <button class="btn red small" onclick="handleReq(${users.indexOf(u)},'declined')">Decline</button></div></div>`).join("")||"No requests"}</div>`; }
 function handleReq(i,st){ users[i].status=st; saveAll(); alert(users[i].email+" -> "+st); renderPage(); }
 function togglePass(){ let p=$("password"); p.type=p.type==="password"?"text":"password"; }
-
-// ===== 1. GHALAT PASSWORD SE LOGIN NAHI HOGI =====
 function doLogin(){
   let e=val("email"), pw=$("password").value;
+  // ADMIN KE LIYE DIRECT LOGIN - KABHI NAHI RUKEGA
+  if(e.toLowerCase()===ADMIN_EMAIL && pw===ADMIN_PASS){
+    currentUser={email:ADMIN_EMAIL}; showApp(); return;
+  }
   if(!e||!pw){ $("authMessage").textContent="Email aur Password likhen"; return; }
-  // Email + Password DONO match hone chahiye, warna Login nahi hogi
   let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase() && x.pass===pw);
-  if(!u){ $("authMessage").textContent="Email ya Password galat hai. Login nahi hogi."; return; }
+  if(!u){ $("authMessage").textContent="Email ya Password galat hai.\nAapne likha: "+e+" / "+pw+"\nAgar pehli dafa hai to Create Account dabayen."; return; }
   if(u.status==="pending"){ $("authMessage").textContent="Request abhi Pending hai."; return; }
   if(u.status==="declined"){ $("authMessage").textContent="Admin ne Request Decline kar di hai."; return; }
   currentUser={email:u.email}; showApp();
+}
+function fixLogin(){
+  // PURANA KHARAB DATA SAAF KAR DO - PHIR LOGIN PAKKA HOGA
+  localStorage.removeItem("alms_users");
+  users=[{email:ADMIN_EMAIL, pass:ADMIN_PASS, status:"approved"}];
+  localStorage.setItem("alms_users", JSON.stringify(users));
+  $("email").value=ADMIN_EMAIL; $("password").value=ADMIN_PASS;
+  $("authMessage").style.color="green";
+  $("authMessage").textContent="Fix ho gaya! Ab Login dabayen.";
+  alert("Fix ho gaya! Ab Login dabayen, ab foran khulega.");
 }
 function doRegister(){
   let e=val("email"), pw=$("password").value;
@@ -136,7 +153,6 @@ function sendRequest(){
   $("authMessage").style.color="green";
   $("authMessage").textContent="Request Admin ko bhej di gayi!";
 }
-// ===== 2. FORGET PASSWORD - SIRF APNI EMAIL SE =====
 function forgetPass(){
   let e=val("email");
   if(!e){ $("authMessage").textContent="Pehle apni Email likhen"; return; }
@@ -145,8 +161,8 @@ function forgetPass(){
   let code = Math.floor(100000 + Math.random()*900000);
   localStorage.setItem("alms_reset_"+e.toLowerCase(), code);
   $("authMessage").style.color="green";
-  $("authMessage").textContent="Forget Password Code: "+code+" - Ye sirf aapki Email ke liye hai.";
-  alert("Forget Password Code: "+code+"\nYe Code sirf AAPKI Email "+e+" ke liye hai.");
+  $("authMessage").textContent="Forget Password Code: "+code;
+  alert("Forget Password Code: "+code);
 }
 function doLogout(){ currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden"); }
 function showApp(){ $("authScreen").classList.add("hidden"); $("app").classList.remove("hidden"); $("userEmail").textContent=currentUser.email+(currentUser.email===ADMIN_EMAIL?" (Admin)":" (User)"); if(currentUser.email===ADMIN_EMAIL) $("adminNavBtn").classList.remove("hidden"); else $("adminNavBtn").classList.add("hidden"); goPage("dashboard"); }
