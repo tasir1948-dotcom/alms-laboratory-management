@@ -18,50 +18,19 @@
 </style>
 </head>
 <body>
-
 <div id="authScreen" class="auth-wrap"><div class="auth-card">
-<div class="logo">ALMS</div>
-<h2>Laboratory Account</h2>
-<label>Email</label><input id="email" class="field" type="email" placeholder="Email" value="tasir1948@gmail.com">
-<label>Password</label><div class="pass-wrap"><input id="password" class="field" type="password" placeholder="Password" value="Bilal1122"><button class="eye" onclick="togglePass()" type="button">👁️</button></div>
+<div class="logo">ALMS</div><h2>Laboratory Account</h2>
+<label>Email</label><input id="email" class="field" type="email" value="tasir1948@gmail.com">
+<label>Password</label><div class="pass-wrap"><input id="password" class="field" type="password" value="Bilal1122"><button class="eye" onclick="togglePass()" type="button">👁️</button></div>
 <button class="btn" onclick="doLogin()">Login</button>
 <button class="btn green" onclick="doRegister()" style="margin-top:10px">Create Account</button>
 <button class="btn light" onclick="sendRequest()" style="margin-top:10px">Send Request</button>
 <button class="btn light" onclick="forgetPass()" style="margin-top:10px">Forget Password</button>
 <p id="authMessage" style="font-size:13px;color:#b42318"></p>
-<p id="firebaseStatus" style="font-size:12px;color:#888"></p>
 </div></div>
-
 <div id="app" class="hidden">
 <header class="topbar"><div class="logo">ALMS</div><nav class="topnav"><button data-page="dashboard" class="active" onclick="goPage('dashboard')">Dashboard</button><button data-page="labreport" onclick="goPage('labreport')">Lab Report</button><button data-page="templates" onclick="goPage('templates')">Lab Templates</button><button data-page="settings" onclick="goPage('settings')">My Settings</button><button data-page="admin" id="adminNavBtn" class="hidden" style="color:#b42318;font-weight:bold" onclick="goPage('admin')">Admin Panel</button></nav><div style="font-size:12px"><span id="userEmail"></span> <button class="btn red small" onclick="doLogout()">Logout</button></div></header>
 <main class="main"><div id="page"></div></main></div>
-
-<!-- AAPKI FIREBASE CODING -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyAkEXBn1xtLESc08afRGmU27Dolc8cofN0",
-  authDomain: "alms-laboratory-system.firebaseapp.com",
-  databaseURL: "https://alms-laboratory-system-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "alms-laboratory-system",
-  storageBucket: "alms-laboratory-system.firebasestorage.app",
-  messagingSenderId: "22790097309",
-  appId: "1:22790097309:web:99199b2774855231c38774",
-  measurementId: "G-G5TT49TLES"
-};
-try{
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getDatabase(app);
-  window._fb = { auth, db, ref, set, get, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut };
-  window._fbReady = true;
-  let el = document.getElementById("firebaseStatus");
-  if(el){ el.textContent = "Firebase Connected"; el.style.color="green"; }
-}catch(e){ window._fbReady = false; console.log(e); }
-</script>
-
 <script>
 const ADMIN_EMAIL="tasir1948@gmail.com";
 const $=id=>document.getElementById(id);
@@ -90,19 +59,20 @@ function renderPage(){
 }
 function renderSettings(p){
   let s=mySettings();
-  p.innerHTML = head("My Settings - Edit Header / Footer","Ye sirf AAP ke liye hai.") + `<div class="panel"><h3>Edit Header</h3><div class="form-grid"><div>${input("Lab Name","setLabName","Lab ka naam", "text", s.labName)}</div><div>${input("Phone","setPhone","Phone", "text", s.phone)}</div></div>${input("Address","setAddress","Address", "text", s.address)}<h3>Edit Footer</h3><label>Footer Text</label><textarea id="setFooter" class="field" rows="3">${safe(s.footer)}</textarea><button class="btn green" onclick="saveSettings()">Save My Header / Footer</button></div>`;
+  p.innerHTML = head("My Settings","Sirf AAP ka Header / Footer") + `<div class="panel"><h3>Edit Header</h3><div class="form-grid"><div>${input("Lab Name","setLabName","Lab ka naam", "text", s.labName)}</div><div>${input("Phone","setPhone","Phone", "text", s.phone)}</div></div>${input("Address","setAddress","Address", "text", s.address)}<h3>Edit Footer</h3><textarea id="setFooter" class="field" rows="3">${safe(s.footer)}</textarea><button class="btn green" onclick="saveSettings()">Save My Header / Footer</button></div>`;
 }
-function saveSettings(){ settings[currentUser.email]={labName:val("setLabName")||"ALMS LABORATORY", phone:val("setPhone"), address:val("setAddress"), footer:val("setFooter")}; saveAll(); alert("Header / Footer Save ho gaya!"); renderPage(); }
+function saveSettings(){ settings[currentUser.email]={labName:val("setLabName")||"ALMS LABORATORY", phone:val("setPhone"), address:val("setAddress"), footer:val("setFooter")}; saveAll(); alert("Save ho gaya!"); renderPage(); }
 function renderDashboard(p){
+  // SIRF APNA DATA - DUSRE USER KA DATA NAHI AAYEGA
   let my = patients.filter(x=>x.owner===currentUser.email);
   let last7 = my.filter(x=> (Date.now()-(x.createdAt||Date.now())) < 7*24*60*60*1000);
   let thisMonth = my.filter(x=>{ let d=new Date(x.createdAt||Date.now()); let now=new Date(); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear(); });
   let showList = dashFilter==="7days" ? last7 : dashFilter==="monthly" ? thisMonth : dashFilter==="form" ? my : my;
   p.innerHTML = head("Dashboard","ALMS | "+currentUser.email)
-    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('dashboard')">Dashboard <span>${openMenu==="dashboard"?"▲":"▼"}</span></div>${openMenu==="dashboard" ? `<div class="menu-item" onclick="goPage('dashboard','all')">Total Test <small>${templates.length}</small></div><div class="menu-item" onclick="goPage('dashboard','form')">Form <small>${my.length}</small></div><div class="menu-item" onclick="goPage('dashboard','monthly')">Monthly Record <small>${thisMonth.length}</small></div><div class="menu-item" onclick="goPage('dashboard','7days')">7 Days Record <small>${last7.length}</small></div>`:""}</div>`
+    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('dashboard')">Dashboard <span>${openMenu==="dashboard"?"▲":"▼"}</span></div>${openMenu==="dashboard" ? `<div class="menu-item" onclick="goPage('dashboard','all')">Total Test <small>${templates.length}</small></div><div class="menu-item" onclick="goPage('dashboard','form')">Form <small>${my.length} - Sirf Aapke</small></div><div class="menu-item" onclick="goPage('dashboard','monthly')">Monthly Record <small>${thisMonth.length}</small></div><div class="menu-item" onclick="goPage('dashboard','7days')">7 Days Record <small>${last7.length}</small></div>`:""}</div>`
     + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('labreport')">Lab Report <span>${openMenu==="labreport"?"▲":"▼"}</span></div>${openMenu==="labreport" ? `<div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('labreport')">Lab Adding <small>›</small></div>`:""}</div>`
-    + `<div class="h-cards"><div class="h-card"><small>Total Test</small><h2>${templates.length}</h2></div><div class="h-card"><small>Mere Patients</small><h2>${my.length}</h2></div><div class="h-card"><small>Account</small><h2 style="font-size:14px">${currentUser.email===ADMIN_EMAIL?"Admin":"User"}</h2></div></div>`
-    + `<div class="panel"><h3>${dashFilter==="7days"?"7 Days Record":dashFilter==="monthly"?"Monthly Record":dashFilter==="form"?"Form":"Total Test"}</h3>${dashFilter==="all" ? `<table><tr><th>Test</th><th>Price</th></tr>${templates.map(t=>`<tr><td><b>${safe(t.name)}</b></td><td>${money(t.price)}</td></tr>`).join("")||`<tr><td colspan="2" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table>` : `<table><tr><th>Report ID</th><th>Name</th><th>Tests</th></tr>${showList.map(x=>`<tr><td>${safe(x.id)}</td><td>${safe(x.name)}</td><td>${safe(x.tests)}</td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">Koi Record nahi hai</td></tr>`}</table>`}</div>`;
+    + `<div class="h-cards"><div class="h-card"><small>Total Test</small><h2>${templates.length}</h2></div><div class="h-card"><small>Mere Patients - Sirf Mere</small><h2>${my.length}</h2></div><div class="h-card"><small>Account</small><h2 style="font-size:14px">${currentUser.email===ADMIN_EMAIL?"Admin":"User"}</h2></div></div>`
+    + `<div class="panel"><h3>${dashFilter==="7days"?"7 Days Record":dashFilter==="monthly"?"Monthly Record":dashFilter==="form"?"Form - Sirf Aapka":"Total Test"}</h3>${dashFilter==="all" ? `<table><tr><th>Test</th><th>Price</th></tr>${templates.map(t=>`<tr><td><b>${safe(t.name)}</b></td><td>${money(t.price)}</td></tr>`).join("")||`<tr><td colspan="2" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table>` : `<table><tr><th>Report ID</th><th>Name</th><th>Tests</th></tr>${showList.map(x=>`<tr><td>${safe(x.id)}</td><td>${safe(x.name)}</td><td>${safe(x.tests)}</td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">Koi Record nahi hai</td></tr>`}</table>`}</div>`;
 }
 function renderLabReport(p){ p.innerHTML = head("Lab Report","Lab ka Sab Kuch") + `<div class="menu-box"><div class="menu-head">Lab Report - Sab Option</div><div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('patients')">Lab Adding / All Reports <small>›</small></div><div class="menu-item" onclick="goPage('report')">Print / Verify Report <small>›</small></div></div>`; }
 function renderDepartment(p){ p.innerHTML = head("Lab Department","Department Add Karein") + `<div class="panel"><div class="form-grid"><div>${input("Department Name","deptName","e.g. Hematology")}</div><div>${input("Incharge","deptHead","Incharge Name")}</div></div><button class="btn green" onclick="saveDept()">Add Department</button></div><div class="panel"><table><tr><th>Department</th><th>Incharge</th><th>Action</th></tr>${departments.map((d,i)=>`<tr><td><b>${safe(d.name)}</b></td><td>${safe(d.head)}</td><td><button class="btn red small" onclick="delDept(${i})">Delete</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">Koi Department nahi hai</td></tr>`}</table></div>`; }
@@ -120,8 +90,8 @@ function renderInvoice(p){ selectedTests=[]; p.innerHTML = head("Lab Invoice",""
 function drawInv(){ let q=( $("invSearch")?.value||"").toLowerCase(); let box=$("invResults"); if(!box) return; box.innerHTML = templates.filter(t=>!t.isTemplate && t.name.toLowerCase().includes(q)).map((t)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span><b>${safe(t.name)}</b> - ${safe(t.unit)} - Rs ${money(t.price)}</span><button class="btn small" onclick="addTest(${templates.indexOf(t)})">Add</button></div>`).join("") || "<p style='text-align:center;color:#888'>No test found.</p>"; box.innerHTML += selectedTests.map((t,i)=>`<div style="padding:7px;background:#f4f8fa;margin:5px">${safe(t.name)} - ${money(t.price)} <button class="btn red small" onclick="remTest(${i})">Remove</button></div>`).join(""); let tot=$("invTotal"); if(tot) tot.textContent="Rs "+money(selectedTests.reduce((s,t)=>s+Number(t.price||0),0)); }
 function addTest(i){ let t=templates[i]; if(t && !selectedTests.includes(t)) selectedTests.push(t); drawInv(); }
 function remTest(i){ selectedTests.splice(i,1); drawInv(); }
-function saveInvoice(){ if(!val("pName")||!selectedTests.length) return alert("Patient + Test select karein"); let id="ALMS-"+Date.now().toString().slice(-6); let isOnline=navigator.onLine; lastReportId=id; patients.push({id:id, name:val("pName"), phone:val("pPhone"), tests:selectedTests.map(t=>t.name).join(", "), price:selectedTests.reduce((s,t)=>s+Number(t.price||0),0), owner:currentUser.email, date:new Date().toLocaleDateString("en-PK"), createdAt:Date.now(), mode:isOnline?"online":"offline", hasBarcode:isOnline}); saveAll(); alert(isOnline?"Online Report Saved! Barcode aa gaya!":"Offline Report Saved!"); goPage("report"); }
-function renderPatients(p){ let my=patients.filter(x=>x.owner===currentUser.email); p.innerHTML = head("Patients / All Reports","Sirf AAPKE Patients") + `<div class="panel"><table><tr><th>Report ID</th><th>Name</th><th>Action</th></tr>${my.map((x)=>`<tr><td><b>${safe(x.id||"-")}</b></td><td>${safe(x.name)}</td><td><button class="btn small" onclick="openReport('${safe(x.id)}')">Report Dekhen</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">No patients yet.</td></tr>`}</table></div>`; }
+function saveInvoice(){ if(!val("pName")||!selectedTests.length) return alert("Patient + Test select karein"); let id="ALMS-"+Date.now().toString().slice(-6); let isOnline=navigator.onLine; lastReportId=id; patients.push({id:id, name:val("pName"), phone:val("pPhone"), tests:selectedTests.map(t=>t.name).join(", "), price:selectedTests.reduce((s,t)=>s+Number(t.price||0),0), owner:currentUser.email, date:new Date().toLocaleDateString("en-PK"), createdAt:Date.now(), mode:isOnline?"online":"offline", hasBarcode:isOnline}); saveAll(); alert("Report Save ho gaya!"); goPage("report"); }
+function renderPatients(p){ let my=patients.filter(x=>x.owner===currentUser.email); p.innerHTML = head("Patients / All Reports","Sirf AAPKE Patients - Dusre ka Data Nahi") + `<div class="panel"><table><tr><th>Report ID</th><th>Name</th><th>Action</th></tr>${my.map((x)=>`<tr><td><b>${safe(x.id||"-")}</b></td><td>${safe(x.name)}</td><td><button class="btn small" onclick="openReport('${safe(x.id)}')">Report Dekhen</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">No patients yet.</td></tr>`}</table></div>`; }
 function openReport(id){ lastReportId=id; goPage("report"); }
 function renderReport(p){
   let pat = patients.find(x=>x.id===lastReportId && x.owner===currentUser.email) || patients.filter(x=>x.owner===currentUser.email).slice(-1)[0];
@@ -136,49 +106,24 @@ function renderAdmin(p){ if(currentUser.email!==ADMIN_EMAIL){ p.innerHTML=head("
 function handleReq(i,st){ users[i].status=st; saveAll(); alert(users[i].email+" -> "+st); renderPage(); }
 function togglePass(){ let p=$("password"); p.type=p.type==="password"?"text":"password"; }
 
-// ===== LOGIN - AB DOT DOT NAHI AAYEN GE - INSTANT LOGIN =====
+// ===== 1. GHALAT PASSWORD SE LOGIN NAHI HOGI =====
 function doLogin(){
   let e=val("email"), pw=$("password").value;
   if(!e||!pw){ $("authMessage").textContent="Email aur Password likhen"; return; }
-  // 1. PEHLE LOCAL SE FORAN LOGIN - FIREBASE KA WAIT NAHI KAREIN GE
+  // Email + Password DONO match hone chahiye, warna Login nahi hogi
   let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase() && x.pass===pw);
-  if(!u){
-    // Agar Local me nahi hai to Firebase me check karein, lekin phir bhi foran login kar dein
-    if(window._fbReady){
-      $("authMessage").textContent="Firebase me check ho raha hai...";
-      // Firebase background me chalega, user ko rokein ge nahi
-      window._fb.signInWithEmailAndPassword(window._fb.auth, e, pw).then(()=>{
-        let nu={email:e, pass:pw, status: e.toLowerCase()===ADMIN_EMAIL ? "approved" : "approved"};
-        users.push(nu); saveAll();
-        currentUser={email:e}; showApp();
-      }).catch(err=>{
-        $("authMessage").textContent="Email ya Password galat hai. Firebase: "+err.message+" | Agar pehli dafa hai to Create Account dabayen.";
-      });
-      return;
-    }
-    $("authMessage").textContent="Email ya Password galat hai. Pehle Create Account dabayen.";
-    return;
-  }
-  if(u.status==="pending"){ $("authMessage").textContent="Request abhi Pending hai, Admin ke Accept ka wait karein."; return; }
+  if(!u){ $("authMessage").textContent="Email ya Password galat hai. Login nahi hogi."; return; }
+  if(u.status==="pending"){ $("authMessage").textContent="Request abhi Pending hai."; return; }
   if(u.status==="declined"){ $("authMessage").textContent="Admin ne Request Decline kar di hai."; return; }
-  // 2. FORAN DASHBOARD KHOL DO
   currentUser={email:u.email}; showApp();
-  // 3. Firebase background me sync - user ko pata bhi nahi chalega
-  if(window._fb && window._fb.auth){
-    window._fb.signInWithEmailAndPassword(window._fb.auth, e, pw).catch(()=>{});
-  }
 }
-async function doRegister(){
+function doRegister(){
   let e=val("email"), pw=$("password").value;
   if(!e||pw.length<6){ $("authMessage").textContent="Email aur 6 se bara Password likhen"; return; }
   let ex=users.find(u=>u.email.toLowerCase()===e.toLowerCase());
   if(ex){ $("authMessage").textContent="Ye account pehle se bana hua hai, Login dabayen"; return; }
   let st = e.toLowerCase()===ADMIN_EMAIL ? "approved" : "pending";
   users.push({email:e, pass:pw, status:st}); saveAll();
-  // Firebase background me
-  if(window._fb && window._fb.auth){
-    window._fb.createUserWithEmailAndPassword(window._fb.auth, e, pw).catch(err=>{ console.log(err.message); });
-  }
   if(st==="approved"){ currentUser={email:e}; showApp(); }
   else { $("authMessage").style.color="green"; $("authMessage").textContent="Account ban gaya! Ab Send Request dabayen."; }
 }
@@ -191,25 +136,19 @@ function sendRequest(){
   $("authMessage").style.color="green";
   $("authMessage").textContent="Request Admin ko bhej di gayi!";
 }
-async function forgetPass(){
+// ===== 2. FORGET PASSWORD - SIRF APNI EMAIL SE =====
+function forgetPass(){
   let e=val("email");
   if(!e){ $("authMessage").textContent="Pehle apni Email likhen"; return; }
-  $("authMessage").textContent="Reset Link bheja ja raha hai...";
-  try{
-    if(window._fb && window._fb.auth){
-      await window._fb.sendPasswordResetEmail(window._fb.auth, e);
-      $("authMessage").style.color="green";
-      $("authMessage").textContent="Reset Link aapki Email "+e+" par bhej diya gaya hai. Email kholain.";
-      alert("Reset Link aapki Email "+e+" par bhej diya gaya hai.");
-      return;
-    }
-  }catch(err){
-    $("authMessage").textContent="Firebase Error: "+err.message+" - Firebase me Email/Password ON karein.";
-    alert("Firebase Error: "+err.message+"\nFirebase Console > Authentication > Sign-in method > Email/Password Enable karein.");
-    return;
-  }
+  let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase());
+  if(!u){ $("authMessage").textContent="Is Email ka koi Account nahi hai."; return; }
+  let code = Math.floor(100000 + Math.random()*900000);
+  localStorage.setItem("alms_reset_"+e.toLowerCase(), code);
+  $("authMessage").style.color="green";
+  $("authMessage").textContent="Forget Password Code: "+code+" - Ye sirf aapki Email ke liye hai.";
+  alert("Forget Password Code: "+code+"\nYe Code sirf AAPKI Email "+e+" ke liye hai.");
 }
-async function doLogout(){ try{ if(window._fb && window._fb.auth) await window._fb.signOut(window._fb.auth); }catch(e){} currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden"); }
+function doLogout(){ currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden"); }
 function showApp(){ $("authScreen").classList.add("hidden"); $("app").classList.remove("hidden"); $("userEmail").textContent=currentUser.email+(currentUser.email===ADMIN_EMAIL?" (Admin)":" (User)"); if(currentUser.email===ADMIN_EMAIL) $("adminNavBtn").classList.remove("hidden"); else $("adminNavBtn").classList.add("hidden"); goPage("dashboard"); }
 </script>
 </body>
