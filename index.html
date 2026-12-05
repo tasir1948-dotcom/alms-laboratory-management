@@ -2,143 +2,181 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ALMS | Advanced Laboratory Management</title>
+<title>ALMS | Cloud Laboratory</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f9fb;color:#263b49}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f9fb;color:#263b49}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:min(450px,100%);background:#fff;padding:26px;border:1px solid #e1eaf0;border-radius:16px}.field{display:block;width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;margin:7px 0 14px}.btn{border:0;border-radius:8px;padding:11px 14px;background:#103b55;color:#fff;font-weight:bold}.btn.green{background:#16a58a}.btn.gray{background:#e9f0f4;color:#103b55}.btn.red{background:#b42318}.btn.small{padding:7px 10px;font-size:12px}.btn.blue{background:#1a6a9a}
-.topbar{background:#fff;display:flex;align-items:center;gap:20px;padding:0 18px;height:62px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:50}.logo{font-size:26px;font-weight:900;color:#103b55}.logo span{color:#16a58a}
-.topnav{display:flex;gap:18px;flex:1;overflow-x:auto;white-space:nowrap}.topnav button{border:0;background:none;font-size:15px;padding:20px 2px;color:#333}.topnav button.active{color:#1a6a9a;font-weight:bold;border-bottom:3px solid #1a6a9a}
-.nav-drop{position:relative}.dropdown{position:absolute;top:62px;left:0;background:#fff;min-width:230px;border:1px solid #eee;box-shadow:0 10px 30px #0002;display:none;z-index:60}.nav-drop.open .dropdown{display:block}.dropdown button{display:block;width:100%;text-align:left;padding:12px 14px;border-bottom:1px solid #f2f2f2;font-size:14px}
-.main{padding:20px;max-width:1500px;margin:auto}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:16px}.card h2{font-size:26px;margin:6px 0}.panel{margin-bottom:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .full{grid-column:1/-1}label{font-size:13px;font-weight:bold}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:10px 8px;border-bottom:1px solid #edf1f4;font-size:13px;text-align:left}th{background:#f4f8fa}.notice{padding:10px;border-radius:8px;background:#eaf5fa;font-size:13px;margin:10px 0}.notice.success{background:#e7f7ef}.notice.error{background:#fff0ef}
+.topbar{background:#fff;display:flex;align-items:center;gap:20px;padding:0 18px;height:62px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:50}.logo{font-size:26px;font-weight:900;color:#103b55}.topnav{display:flex;gap:22px;flex:1;overflow-x:auto;white-space:nowrap}.topnav button{border:0;background:none;font-size:15px;padding:20px 2px;color:#333}.topnav button.active{color:#1a6a9a;font-weight:bold;border-bottom:3px solid #1a6a9a}
+.main{padding:20px;max-width:1200px;margin:auto}.panel{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:16px;margin-bottom:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}label{font-size:13px;font-weight:bold}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{padding:10px 8px;border-bottom:1px solid #edf1f4;font-size:13px;text-align:left}th{background:#f4f8fa}
 .pass-wrap{position:relative}.eye{position:absolute;right:10px;top:10px;border:0;background:none;font-size:18px}.forget{color:#1a6a9a;font-size:13px;background:none;border:0;padding:0;margin:4px 0 12px;text-decoration:underline;cursor:pointer}
-.req{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #eee;gap:10px;flex-wrap:wrap}.badge{background:#fff3cd;padding:4px 10px;border-radius:20px;font-size:12px}
-.modal-bg{position:fixed;inset:0;background:#0005;display:none;place-items:center;z-index:100;padding:15px}.modal-bg.show{display:grid}.modal{background:#fff;width:min(480px,100%);border-radius:12px;padding:18px;max-height:92vh;overflow:auto}
-@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.topnav{gap:12px}}
+.h-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.h-card{background:#fff;border:1px solid #e1eaf0;border-radius:10px;padding:16px}.h-card h2{font-size:26px;margin:6px 0}
 </style>
 </head>
 <body>
-
-<!-- LOGIN / REGISTER -->
-<div id="authScreen" class="auth-wrap"><div class="auth-card">
-<div class="logo">ALMS<span> ✚</span></div>
-<h2>Laboratory Account</h2><p style="color:#888;font-size:13px">Login or create account. New user request Admin ko jayegi.</p>
+<div id="authScreen" class="auth-wrap"><div class="auth-card"><div class="logo">ALMS ✚</div><h2>Laboratory Account - Cloud</h2><p style="color:#888;font-size:13px">Admin adds HB once, all mobiles will see it.</p>
 <label>Email</label><input id="email" class="field" type="email" placeholder="tasir1948@gmail.com">
-<label>Password</label>
-<div class="pass-wrap"><input id="password" class="field" type="password" placeholder="Password (min 6)"><button class="eye" id="togglePass" type="button">👁️</button></div>
-<button class="forget" id="forgetBtn">Forget Password? / Password bhool gaye?</button>
-<button class="btn" id="loginBtn" style="width:100%">Login</button>
-<button class="btn green" id="registerBtn" style="width:100%;margin-top:8px">Create Account - Send Request to Admin</button>
-<p id="authMessage" style="font-size:13px;color:#b42318"></p>
-<p style="font-size:12px;color:#888">Admin: tasir1948@gmail.com • Har user ka data alag hoga.</p>
-</div></div>
+<label>Password</label><div class="pass-wrap"><input id="password" class="field" type="password" placeholder="Password min 6"><button class="eye" id="togglePass" type="button">👁️</button></div>
+<button class="forget" id="forgetBtn">Forget Password?</button>
+<button class="btn" id="loginBtn" style="width:100%">Login</button><button class="btn green" id="registerBtn" style="width:100%;margin-top:8px">Create Account - Send Request to Admin</button>
+<p id="authMessage" style="font-size:13px;color:#b42318"></p><p style="font-size:12px;color:#888">Admin: tasir1948@gmail.com | Cloud Sync ON</p></div></div>
 
-<!-- APP -->
 <div id="app" class="hidden">
-<header class="topbar">
-<div class="logo">ALMS</div>
-<nav class="topnav">
-<button data-page="dashboard" class="active">Dashboard</button>
-<div class="nav-drop" id="labDrop"><button onclick="document.getElementById('labDrop').classList.toggle('open')">Laboratory ▾</button>
-<div class="dropdown"><button data-page="labreports">Lab Reports</button><button data-page="templates">Lab Templates</button><button data-page="invoice">Lab Invoice</button><button data-page="departments">Lab Departments</button><button data-page="doctors">Lab Referrals</button><button data-page="remarks">Lab Remarks</button></div></div>
-<button data-page="messages">Messages</button>
-<button data-page="patients">Patients</button>
-<div class="nav-drop" id="moreDrop"><button onclick="document.getElementById('moreDrop').classList.toggle('open')">More ▾</button>
-<div class="dropdown"><button data-page="packages">Packages</button><button data-page="expenses">Expenses</button><button data-page="accounts">Accounts</button><button data-page="staff">Staff</button><button data-page="settings">Settings</button></div></div>
-</nav>
-<div style="font-size:12px"><span id="userEmail"></span> <button class="btn red small" id="logoutBtn">Logout</button></div>
-</header>
-<main class="main">
-<div id="adminPanel" class="panel hidden"><h3>🔐 Admin Panel - User Requests</h3><p style="font-size:13px;color:#888">Yahan se kisi bhi user ko Accept / Decline kar sakte hain.</p><div id="requestList"></div></div>
-<div id="page"></div>
-</main>
-</div>
+<header class="topbar"><div class="logo">ALMS</div><nav class="topnav"><button data-page="dashboard" class="active">Dashboard</button><button data-page="templates">Lab Templates</button><button data-page="invoice">Lab Invoice</button><button data-page="patients">Patients</button><button data-page="admin" id="adminNavBtn" class="hidden" style="color:#b42318;font-weight:bold">Admin Panel</button></nav><div style="font-size:12px"><span id="userEmail"></span> <button class="btn red small" id="logoutBtn">Logout</button></div></header>
+<main class="main"><div id="page"></div></main></div>
 
-<div class="modal-bg" id="patientModal"><div class="modal">
-<div style="display:flex;justify-content:space-between"><h3>Add Patient</h3><button onclick="document.getElementById('patientModal').classList.remove('show')" style="border:0;background:none;font-size:20px">×</button></div>
-<label>MR#</label><input class="field" id="mMR"><label>Name</label><input class="field" id="mName"><label>Age</label><input class="field" id="mAgeY" type="number"><label>Phone</label><input class="field" id="mPhone"><label>Gender</label><select class="field" id="mGender"><option>Male</option><option>Female</option><option>Other</option></select><label>Referred By</label><input class="field" id="mRefer"><button class="btn blue" id="modalSavePatient" style="width:100%">Add Patient</button>
-</div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, deleteDoc, onSnapshot, query, orderBy, updateDoc, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<script>
-const $=id=>document.getElementById(id);
-const ADMIN_EMAIL="tasir1948@gmail.com";
-let currentUser=localStorage.getItem("alms_user")||"";
-let currentPage="dashboard",editingTemplateId=null,selectedInvoiceTests=[],reportFilter="pending";
-let all={templates:{},patients:{},invoices:{},reports:{},expenses:{},staff:{},departments:{},doctors:{},remarks:{},messages:{},ledger:{},packages:{}};
-function dataKey(email){return "alms_data_"+email.toLowerCase()}
-function loadUserData(email){try{let d=JSON.parse(localStorage.getItem(dataKey(email))||"null");if(d){all=d;all.templates=all.templates||{};all.patients=all.patients||{};all.invoices=all.invoices||{};all.reports=all.reports||{};all.expenses=all.expenses||{};all.staff=all.staff||{};all.departments=all.departments||{};all.doctors=all.doctors||{};all.remarks=all.remarks||{};all.messages=all.messages||{};all.ledger=all.ledger||{};all.packages=all.packages||{};}}catch(e){}}
-function saveAll(){if(currentUser)localStorage.setItem(dataKey(currentUser),JSON.stringify(all))}
-function getUsers(){return JSON.parse(localStorage.getItem("alms_users")||"{}")}
-function saveUsers(u){localStorage.setItem("alms_users",JSON.stringify(u))}
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAkEXBn1xtLESc08afRGmU27Dolc8cofN0",
+  authDomain: "alms-laboratory-system.firebaseapp.com",
+  databaseURL: "https://alms-laboratory-system-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "alms-laboratory-system",
+  storageBucket: "alms-laboratory-system.firebasestorage.app",
+  messagingSenderId: "22790097309",
+  appId: "1:22790097309:web:99199b2774855231c38774",
+  measurementId: "G-G5TT49TLES"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ADMIN_EMAIL = "tasir1948@gmail.com";
+const $ = id => document.getElementById(id);
+let currentUser=null, currentPage="dashboard", templates={}, patients={}, selectedTests=[];
+
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return Number(n||0).toLocaleString("en-PK")}
 function val(id){return $(id)?.value?.trim()||""}
-function msg(id,t,type=""){let n=$(id);if(n){n.className="notice "+type;n.textContent=t}}
-function head(t,s=""){return`<div style="margin-bottom:14px"><h1 style="margin:0;font-size:24px">${safe(t)}</h1><div style="color:#888;font-size:13px">${safe(s)}</div></div>`}
-function input(l,id,ph="",type="text",v=""){return`<label>${safe(l)}</label><input class="field" id="${id}" type="${type}" placeholder="${safe(ph)}" value="${safe(v)}">`}
-function table(h,rows){return`<div class="table-wrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${x??""}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}" style="text-align:center;color:#888">No records found.</td></tr>`}</tbody></table></div>`}
-function nav(page){currentPage=page;document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".nav-drop").forEach(d=>d.classList.remove("open"));renderPage()}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.page)));
+function head(t,s=""){return `<div style="margin-bottom:14px"><h1 style="margin:0;font-size:24px">${safe(t)}</h1><div style="color:#888;font-size:13px">${safe(s)}</div></div>`}
+function input(l,id,ph="",type="text"){return `<label>${safe(l)}</label><input class="field" id="${id}" type="${type}" placeholder="${safe(ph)}">`}
+function nav(p){currentPage=p;document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));renderPage()}
 
-// ADMIN PANEL
-function showAdminPanel(){let users=getUsers();let list=Object.entries(users).filter(([e])=>e!==ADMIN_EMAIL);$("requestList").innerHTML=list.length?list.map(([email,u])=>{let st=u.status||"approved";let btns="";if(st==="pending")btns=`<button class="btn green small" onclick="handleRequest('${email}','approved')">Accept ✅</button> <button class="btn red small" onclick="handleRequest('${email}','declined')">Decline ❌</button>`;if(st==="approved")btns=`<span style="color:green;font-size:13px">Approved ✓</span> <button class="btn red small" onclick="handleRequest('${email}','declined')">Block</button>`;if(st==="declined")btns=`<span style="color:red;font-size:13px">Declined</span> <button class="btn green small" onclick="handleRequest('${email}','approved')">Accept Again</button>`;return `<div class="req"><div><b>${email}</b><br><span class="badge">${st}</span> <span style="font-size:12px;color:#888">${new Date(u.createdAt||Date.now()).toLocaleString()}</span></div><div>${btns}</div></div>`}).join(""):"<p>کوئی Request نہیں ہے۔</p>"}
-function handleRequest(email,st){let u=getUsers();if(u[email]){u[email].status=st;saveUsers(u);showAdminPanel();alert(email+" کو "+st+" کر دیا گیا ہے۔")}}
+// --- REALTIME: Admin ka Template sab mobiles me ---
+// Jab Admin Template banayega, ye onSnapshot sab ke mobile me usi waqt update kar dega
+onSnapshot(collection(db,"shared_templates"), snap=>{
+  templates={};
+  snap.forEach(d=> templates[d.id]={id:d.id, ...d.data()});
+  if(currentUser) renderPage();
+});
+onSnapshot(query(collection(db,"patients"), where("owner","==", currentUser?.email||"___")), snap=>{
+  patients={}; snap.forEach(d=> patients[d.id]={id:d.id, ...d.data()});
+  if(currentUser && currentPage==="patients") renderPage();
+});
 
-function renderPage(){let p=$("page");if(!p)return;if(currentPage==="templates")renderTemplates(p);else if(currentPage==="patients")renderPatients(p);else if(currentPage==="invoice")renderInvoice(p);else if(currentPage==="labreports")renderLabReports(p);else if(currentPage==="packages")renderPackages(p);else if(currentPage==="accounts")renderLedger(p);else if(currentPage==="expenses")renderExpenses(p);else if(currentPage==="doctors")renderDoctors(p);else if(currentPage==="messages")renderMessages(p);else if(currentPage==="departments"||currentPage==="remarks")renderSimple(p,currentPage);else if(currentPage==="staff")renderStaff(p);else if(currentPage==="settings")renderSettings(p);else renderDashboard(p)}
-function renderDashboard(p){let inv=Object.values(all.invoices),reports=Object.values(all.reports),sales=inv.reduce((s,x)=>s+Number(x.total||0),0),performed=reports.filter(x=>x.status==="complete").length,pending=reports.filter(x=>x.status!=="complete").length;p.innerHTML=head("Dashboard","ALMS - Laboratory Overview • "+currentUser)+`<div class="cards"><div class="card"><small>Total Sales</small><h2>${money(sales)}</h2></div><div class="card"><small>Tests Performed</small><h2>${reports.length}</h2><div style="font-size:12px;color:#888">Completed: ${performed} • Pending: ${pending}</div></div><div class="card"><small>Total Patients</small><h2>${Object.keys(all.patients).length}</h2></div><div class="card"><small>Total Tests</small><h2>${Object.keys(all.templates).length}</h2></div></div><div class="panel"><h3>Quick Actions</h3><button class="btn" data-goto="invoice">+ Lab Invoice</button> <button class="btn green" data-goto="labreports">Lab Reports</button> <button class="btn gray" data-goto="patients">Patients</button> <button class="btn gray" data-goto="templates">Lab Templates</button></div>`}
-function renderTemplates(p){p.innerHTML=head("Lab Templates","Test Add / Edit karein")+`<div class="panel"><div class="form-grid"><div>${input("Test Name","templateName","e.g. CBC")}</div><div>${input("Price","templatePrice","Price","number")}</div><div class="full">${input("Default Unit","templateUnit","e.g. g/dL")}</div></div><div id="parameterInputs"></div><button class="btn gray" id="addParameter">+ Add Parameter</button> <button class="btn green" id="saveTemplate">Save Test</button><p id="templateMessage"></p></div><div class="panel">${table(["Test","Price","Parameters","Actions"],Object.entries(all.templates).map(([id,t])=>[safe(t.name),money(t.price),(t.parameters||[]).length,`<button class="btn small edit-template" data-id="${id}">Edit</button> <button class="btn red small delete-record" data-path="templates" data-id="${id}">Delete</button>`]))}</div>`;addParam()}
-function addParam(d={}){let box=$("parameterInputs");if(!box)return;let r=document.createElement("div");r.style.cssText="border:1px solid #eee;padding:10px;border-radius:8px;margin:8px 0";r.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px"><div><label>Parameter</label><input class="field pn" value="${safe(d.name)}"></div><div><label>Unit</label><input class="field pu" value="${safe(d.unit)}"></div><div><label>Range</label><input class="field pr" value="${safe(d.range)}"></div><button class="btn red small remove-param">Remove</button></div>`;box.appendChild(r)}
-function renderLabReports(p){let pending=Object.entries(all.reports).filter(([id,r])=>r.status!=="complete"),done=Object.entries(all.reports).filter(([id,r])=>r.status==="complete");let show=reportFilter==="pending"?pending:done;p.innerHTML=head("Laboratory Reports","Pending / Complete")+`<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn ${reportFilter==="pending"?"":"gray"}" id="toPending">Pending (${pending.length})</button><button class="btn ${reportFilter==="complete"?"":"gray"}" id="toComplete">Complete (${done.length})</button></div><div class="panel"><div id="reportList"></div></div>`;$("reportList").innerHTML=show.map(([id,r])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;flex-wrap:wrap"><div><b>${safe(r.patient?.name)}</b> • ${safe(r.test?.name)} • ${safe(r.patient?.phone)}</div><div>${r.status!=="complete"?`<button class="btn small blue enter-report" data-id="${id}">Enter Results</button>`:`<button class="btn small print-report" data-id="${id}">View / Print</button>`} <button class="btn red small delete-report" data-id="${id}">Delete</button></div></div>`).join("")||"No reports"}
-function openReport(id){let r=all.reports[id];let params=r.test.parameters||[];let html=`<div class="panel" id="reportEditor"><h3>Enter Results - ${safe(r.test.name)}</h3>${params.map(x=>`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><b>${safe(x.name)}</b><div style="font-size:12px;color:#888">${safe(x.unit)} • ${safe(x.range)}</div></div><input class="field result" placeholder="Result"><input class="field resultRemark" placeholder="Remark"></div>`).join("")||input("Result","singleResult","Enter result")}<button class="btn green" id="saveReport" data-id="${id}">Save Complete Report</button> <button class="btn gray" id="cancelEditor">Cancel</button><p id="reportMessage"></p></div>`;$("reportList").insertAdjacentHTML("afterbegin",html)}
-function printReport(id){let r=all.reports[id],res=r.results||[];let w=window.open("","_blank");w.document.write(`<html><head><style>body{font:13px Arial}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:9px}</style></head><body><h2>ALMS Laboratory</h2><p><b>Patient:</b> ${safe(r.patient.name)} • <b>Age/Gender:</b> ${safe(r.patient.age)} / ${safe(r.patient.gender)} • <b>Doctor:</b> ${safe(r.patient.doctor||"")}</p><h3>${safe(r.test.name)}</h3><table><tr><th>Parameter</th><th>Result</th><th>Unit</th><th>Range</th><th>Remarks</th></tr>${res.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.result)}</td><td>${safe(x.unit)}</td><td>${safe(x.range)}</td><td>${safe(x.remark)}</td></tr>`).join("")}</table><div style="margin-top:60px;text-align:right">_________________<br>Authorized Signatory</div><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
-function renderInvoice(p){selectedInvoiceTests=[];p.innerHTML=head("Lab Invoice","New Invoice")+`<div class="panel"><div style="display:flex;gap:8px"><input class="field" id="invoiceSearchPatient" placeholder="Search by Name, MR# or Phone" style="flex:1"><button class="btn blue" id="openAddPatient">+ Add Patient</button></div><div class="form-grid"><div>${input("Patient Name","invoiceName","Patient name")}</div><div>${input("Patient ID / MR#","invoicePatientId","MR#")}</div><div>${input("Age","invoiceAge","Age","number")}</div><div><label>Gender</label><select class="field" id="invoiceGender"><option>Male</option><option>Female</option><option>Other</option></select></div><div>${input("Phone","invoicePhone","Phone")}</div><div>${input("Referred By","invoiceDoctor","Doctor")}</div></div></div><div class="panel"><h3>Select Test</h3><input class="field" id="invoiceSearch" placeholder="Search test..."><div id="invoiceSearchResults"></div><h3>Total: <span id="invoiceTotal">Rs 0</span></h3><div class="form-grid"><div>${input("Discount","invoiceDiscount","Discount","number","0")}</div><div>${input("Paid","invoicePaid","Paid","number","0")}</div></div><button class="btn green" id="saveInvoice">Save Invoice</button><p id="invoiceMessage"></p></div>`;drawInvoiceSearch()}
-function drawInvoiceSearch(){let q=val("invoiceSearch").toLowerCase(),box=$("invoiceSearchResults");if(!box)return;let entries=Object.entries(all.templates).filter(([id,t])=>String(t.name).toLowerCase().includes(q));box.innerHTML=entries.map(([id,t])=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>${safe(t.name)} - Rs ${money(t.price)}</span><button class="btn small add-test" data-id="${id}">Add</button></div>`).join("")||`<p style="text-align:center;color:#888">No tests found. Pehle Lab Templates me test banayen.</p>`;box.innerHTML+=selectedInvoiceTests.map((t,i)=>`<div style="padding:7px;background:#f4f8fa;margin:5px">${safe(t.name)} - ${money(t.price)} <button class="btn red small remove-test" data-index="${i}">Remove</button></div>`).join("");$("invoiceTotal").textContent="Rs "+money(selectedInvoiceTests.reduce((s,t)=>s+Number(t.price||0),0))}
-function renderPatients(p){p.innerHTML=head("Patients","Patient List")+`<div class="panel">${table(["MR#","Name","Gender","Phone","Referred By","Action"],Object.entries(all.patients).map(([id,x])=>[safe(x.patientCode||id),safe(x.name),safe(x.gender),safe(x.phone),safe(x.doctor||""),`<button class="btn small use-patient" data-id="${id}">Use in Invoice</button> <button class="btn red small delete-record" data-path="patients" data-id="${id}">Delete</button>`]))}</div>`}
-function renderPackages(p){p.innerHTML=head("Packages","Packages")+`<div class="panel"><div class="form-grid"><div>${input("Package Name","packageName","e.g. Full Body")}</div><div>${input("Package Price","packagePrice","Price","number")}</div></div><button class="btn green" id="savePackage">Save Package</button><p id="packageMessage"></p></div><div class="panel">${table(["Package","Price","Action"],Object.entries(all.packages).map(([id,x])=>[safe(x.name),money(x.price),`<button class="btn red small delete-record" data-path="packages" data-id="${id}">Delete</button>`]))}</div>`}
-function renderLedger(p){let rows=Object.entries(all.ledger),inc=rows.filter(([id,x])=>x.type==="income").reduce((s,[id,x])=>s+Number(x.amount||0),0),exp=rows.filter(([id,x])=>x.type==="expense").reduce((s,[id,x])=>s+Number(x.amount||0),0);p.innerHTML=head("Accounts","Income / Expenses")+`<div class="cards"><div class="card"><small>Income</small><h2>${money(inc)}</h2></div><div class="card"><small>Expenses</small><h2>${money(exp)}</h2></div><div class="card"><small>Balance</small><h2>${money(inc-exp)}</h2></div></div><div class="panel"><div class="form-grid"><div><label>Type</label><select id="ledgerType" class="field"><option value="income">Income</option><option value="expense">Expense</option></select></div><div>${input("Category","ledgerCategory","Category")}</div><div>${input("Amount","ledgerAmount","Amount","number")}</div></div><button class="btn green" id="saveLedger">Save</button><p id="ledgerMessage"></p></div>`}
-function renderExpenses(p){p.innerHTML=head("Expenses","Expenses")+`<div class="panel"><div class="form-grid"><div>${input("Category","expenseCategory","Rent")}</div><div>${input("Amount","expenseAmount","Amount","number")}</div><div>${input("Note","expenseNote","Note")}</div></div><button class="btn green" id="saveExpense">Save</button><p id="expenseMessage"></p></div><div class="panel">${table(["Category","Amount","Note","Action"],Object.entries(all.expenses).map(([id,x])=>[safe(x.category),money(x.amount),safe(x.note),`<button class="btn red small delete-record" data-path="expenses" data-id="${id}">Delete</button>`]))}</div>`}
-function renderDoctors(p){p.innerHTML=head("Lab Referrals","Doctors")+`<div class="panel"><div class="form-grid"><div>${input("Doctor Name","simpleName","Doctor")}</div><div>${input("Phone","simplePhone","Phone")}</div></div><button class="btn green" id="saveSimple">Save</button><p id="simpleMessage"></p></div><div class="panel">${table(["Doctor","Phone","Action"],Object.entries(all.doctors).map(([id,x])=>[safe(x.name),safe(x.phone||""),`<button class="btn red small delete-record" data-path="doctors" data-id="${id}">Delete</button>`]))}</div>`}
-function renderMessages(p){p.innerHTML=head("Messages","Message Templates")+`<div class="panel"><div class="form-grid"><div>${input("Template Name","simpleName","Template")}</div><div class="full"><label>Message</label><textarea id="simpleText" class="field" rows="3"></textarea></div></div><button class="btn green" id="saveSimple">Save</button><p id="simpleMessage"></p></div><div class="panel">${table(["Template","Message"],Object.entries(all.messages).map(([id,x])=>[safe(x.name),safe(x.text||"")]))}</div>`}
-function renderSimple(p,kind){let titles={departments:"Lab Departments",remarks:"Lab Remarks"};p.innerHTML=head(titles[kind]||kind,"Add / Manage")+`<div class="panel"><div class="form-grid"><div>${input("Name","simpleName","Name")}</div></div><button class="btn green" id="saveSimple">Save</button><p id="simpleMessage"></p></div><div class="panel">${table(["Name","Action"],Object.entries(all[kind]||{}).map(([id,x])=>[safe(x.name),`<button class="btn red small delete-record" data-path="${kind}" data-id="${id}">Delete</button>`]))}</div>`}
-function renderStaff(p){p.innerHTML=head("Staff","Staff")+`<div class="panel"><div class="form-grid"><div>${input("Staff Name","staffName","Name")}</div><div>${input("Designation","staffRole","Designation")}</div><div>${input("Phone","staffPhone","Phone")}</div><div>${input("Salary","staffSalary","Salary","number")}</div></div><button class="btn green" id="saveStaff">Save</button><p id="staffMessage"></p></div><div class="panel">${table(["Name","Designation","Phone","Salary"],Object.entries(all.staff).map(([id,x])=>[safe(x.name),safe(x.role),safe(x.phone),money(x.salary)]))}</div>`}
-function renderSettings(p){p.innerHTML=head("Settings","Account")+`<div class="panel"><p>Signed in as <b>${safe(currentUser)}</b> ${currentUser===ADMIN_EMAIL?"(Admin)":""}</p><p style="font-size:13px;color:#888">Aapka data sirf aapke account me save hota hai.</p><button class="btn red" id="settingsLogout">Logout</button></div>`}
+function renderPage(){
+  let p=$("page"); if(!p) return;
+  if(currentPage==="templates") renderTemplates(p);
+  else if(currentPage==="invoice") renderInvoice(p);
+  else if(currentPage==="patients") renderPatients(p);
+  else if(currentPage==="admin") renderAdmin(p);
+  else renderDashboard(p);
+}
+function renderDashboard(p){
+  p.innerHTML = head("Dashboard","ALMS Cloud | "+currentUser.email) + `<div class="h-cards"><div class="h-card"><small>Shared Tests (From Admin)</small><h2>${Object.keys(templates).length}</h2><div style="font-size:12px;color:#16a58a">Admin ne banaye, sab mobiles ko nazar aayenge</div></div><div class="h-card"><small>Your Patients</small><h2>${Object.keys(patients).length}</h2></div><div class="h-card"><small>Your Account</small><h2 style="font-size:16px">${safe(currentUser.email)}</h2></div></div><div class="panel"><h3>Quick Actions</h3><button class="btn" onclick="window.goPage('invoice')">+ Lab Invoice</button> <button class="btn green" onclick="window.goPage('templates')">Lab Templates</button></div>`;
+}
+window.goPage = (pg)=> nav(pg);
 
-function showApp(email){currentUser=email;loadUserData(email);$("authScreen").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=email+(email===ADMIN_EMAIL?" (Admin)":"");if(email===ADMIN_EMAIL){$("adminPanel").classList.remove("hidden");showAdminPanel()}else{$("adminPanel").classList.add("hidden")}nav("dashboard")}
+function renderTemplates(p){
+  let isAdmin = currentUser.email===ADMIN_EMAIL;
+  p.innerHTML = head("Lab Templates", isAdmin ? "Admin: Aap jo Test banayenge wo sab users ke mobile me jayega." : "Shared Tests - Admin ne banaye hain.") + `<div class="panel"><div class="form-grid"><div>${input("Test Name","tName","e.g. HB")}</div><div>${input("Price","tPrice","Price","number")}</div><div>${input("Unit","tUnit","e.g. g/dL")}</div><div>${input("Normal Range","tRange","e.g. 12 - 16")}</div></div>${isAdmin?`<button class="btn green" id="saveT">Save Test - Share To All Mobiles</button>`:`<p style="color:#888">Only Admin can add shared tests.</p>`}<p id="tMsg"></p></div><div class="panel"><div class="table-wrap"><table><tr><th>Test</th><th>Unit</th><th>Range</th><th>Price</th><th>Action</th></tr>${Object.values(templates).map(t=>`<tr><td><b>${safe(t.name)}</b></td><td>${safe(t.unit)}</td><td>${safe(t.range)}</td><td>${money(t.price)}</td><td>${isAdmin?`<button class="btn red small" onclick="window.delTemplate('${t.id}')">Delete</button>`:`<span style="color:#16a58a">Shared by Admin</span>`}</td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center">No tests yet. Admin ko pehle banana hoga.</td></tr>`}</table></div></div>`;
+  if(isAdmin) $("saveT").onclick = async ()=>{
+    if(!val("tName")) return alert("Enter Test Name - e.g. HB");
+    await addDoc(collection(db,"shared_templates"), {name:val("tName"), price:Number(val("tPrice")||0), unit:val("tUnit"), range:val("tRange"), createdBy:ADMIN_EMAIL, createdAt:Date.now()});
+    alert("HB / Test save ho gaya! Ab sab users ke mobile me aa jayega.");
+  };
+}
+window.delTemplate = async (id)=>{ if(confirm("Delete this shared test? Sab users se delete ho jayega.")){ await deleteDoc(doc(db,"shared_templates",id)); } };
 
-document.addEventListener("click",e=>{let t=e.target;try{
-if(t.dataset?.goto){nav(t.dataset.goto);return}
-if(t.id==="toPending"){reportFilter="pending";renderPage();return}
-if(t.id==="toComplete"){reportFilter="complete";renderPage();return}
-if(t.id==="openAddPatient"){$("mMR").value="2025"+Math.floor(100000+Math.random()*900000);$("patientModal").classList.add("show");return}
-if(t.id==="modalSavePatient"){let name=val("mName");if(!name)return alert("Enter name");let patient={name,patientCode:val("mMR"),age:val("mAgeY"),gender:val("mGender"),phone:val("mPhone"),doctor:val("mRefer")};let id="p"+Date.now();all.patients[id]={...patient,createdAt:Date.now()};saveAll();$("patientModal").classList.remove("show");if(currentPage==="invoice"){$("invoiceName").value=name;$("invoicePatientId").value=patient.patientCode;$("invoiceAge").value=patient.age;$("invoiceGender").value=patient.gender;$("invoicePhone").value=patient.phone;$("invoiceDoctor").value=patient.doctor}renderPage();return}
-if(t.id==="addParameter")addParam();
-if(t.classList.contains("remove-param"))t.closest("div").parentElement.remove();
-if(t.id==="saveTemplate"){let params=[...document.querySelectorAll("#parameterInputs > div")].map(r=>({name:r.querySelector(".pn")?.value?.trim()||"",unit:r.querySelector(".pu")?.value?.trim()||"",range:r.querySelector(".pr")?.value?.trim()||""})).filter(x=>x.name);if(!val("templateName"))return msg("templateMessage","Enter name","error");let id=editingTemplateId||("t"+Date.now());all.templates[id]={name:val("templateName"),price:Number(val("templatePrice")||0),unit:val("templateUnit"),parameters:params};editingTemplateId=null;saveAll();renderPage()}
-if(t.classList.contains("edit-template")){let x=all.templates[t.dataset.id];editingTemplateId=t.dataset.id;$("templateName").value=x.name;$("templatePrice").value=x.price;$("templateUnit").value=x.unit||"";$("parameterInputs").innerHTML="";(x.parameters||[]).forEach(addParam);window.scrollTo(0,0)}
-if(t.id==="savePackage"){if(!val("packageName"))return msg("packageMessage","Enter package","error");all.packages["pk"+Date.now()]={name:val("packageName"),price:Number(val("packagePrice")||0)};saveAll();renderPage()}
-if(t.classList.contains("use-patient")){let x=all.patients[t.dataset.id];nav("invoice");setTimeout(()=>{$("invoiceName").value=x.name;$("invoicePatientId").value=x.patientCode||"";$("invoiceAge").value=x.age||"";$("invoiceGender").value=x.gender||"";$("invoicePhone").value=x.phone||"";$("invoiceDoctor").value=x.doctor||""},250)}
-if(t.classList.contains("add-test")){let x=all.templates[t.dataset.id];if(!selectedInvoiceTests.some(a=>a.id===t.dataset.id))selectedInvoiceTests.push({id:t.dataset.id,...x});drawInvoiceSearch()}
-if(t.classList.contains("remove-test")){selectedInvoiceTests.splice(Number(t.dataset.index),1);drawInvoiceSearch()}
-if(t.id==="saveInvoice"){let name=val("invoiceName");if(!name||!selectedInvoiceTests.length)return msg("invoiceMessage","Enter patient + test","error");let patient={name,patientCode:val("invoicePatientId"),age:val("invoiceAge"),gender:val("invoiceGender"),phone:val("invoicePhone"),doctor:val("invoiceDoctor")};let pid="p"+Date.now();all.patients[pid]={...patient,createdAt:Date.now()};let tests=selectedInvoiceTests.map(x=>({templateId:x.id,name:x.name,price:Number(x.price),parameters:x.parameters||[]}));let total=tests.reduce((s,x)=>s+x.price,0)-Number(val("invoiceDiscount")||0);all.invoices["i"+Date.now()]={patientId:pid,patient,tests,total:Math.max(0,total),paid:Number(val("invoicePaid")||0),createdAt:Date.now()};tests.forEach(test=>{all.reports["r"+Date.now()+Math.random()]={patient,test,status:"pending",createdAt:Date.now()}});saveAll();selectedInvoiceTests=[];renderPage();alert("Invoice saved! Pending me chala gaya.")}
-if(t.classList.contains("enter-report"))openReport(t.dataset.id);
-if(t.id==="cancelEditor")$("reportEditor")?.remove();
-if(t.id==="saveReport"){let id=t.dataset.id,r=all.reports[id],results=[...document.querySelectorAll(".result")].map((x,i)=>({name:r.test.parameters[i]?.name||r.test.name,unit:r.test.parameters[i]?.unit||"",range:r.test.parameters[i]?.range||"",result:x.value.trim(),remark:document.querySelectorAll(".resultRemark")[i]?.value.trim()||""}));if(!results.length&&val("singleResult"))results.push({name:r.test.name,result:val("singleResult")});if(!results.length||results.some(x=>!x.result))return msg("reportMessage","Enter all results","error");r.status="complete";r.results=results;saveAll();reportFilter="complete";renderPage()}
-if(t.classList.contains("print-report"))printReport(t.dataset.id);
-if(t.classList.contains("delete-report")){if(confirm("Delete?")){delete all.reports[t.dataset.id];saveAll();renderPage()}}
-if(t.id==="saveLedger"){all.ledger["l"+Date.now()]={type:val("ledgerType"),category:val("ledgerCategory"),amount:Number(val("ledgerAmount")||0)};saveAll();renderPage()}
-if(t.id==="saveExpense"){all.expenses["e"+Date.now()]={category:val("expenseCategory"),amount:Number(val("expenseAmount")||0),note:val("expenseNote")};saveAll();renderPage()}
-if(t.id==="saveStaff"){all.staff["s"+Date.now()]={name:val("staffName"),role:val("staffRole"),phone:val("staffPhone"),salary:Number(val("staffSalary")||0)};saveAll();renderPage()}
-if(t.id==="saveSimple"){let kind=currentPage==="doctors"?"doctors":currentPage==="messages"?"messages":currentPage;let data={name:val("simpleName"),phone:val("simplePhone"),text:val("simpleText")};if(!data.name)return msg("simpleMessage","Enter name","error");all[kind]["d"+Date.now()]=data;saveAll();renderPage()}
-if(t.classList.contains("delete-record")){if(confirm("Delete?")){delete all[t.dataset.path][t.dataset.id];saveAll();renderPage()}}
-if(t.id==="settingsLogout"||t.id==="logoutBtn"){localStorage.removeItem("alms_user");location.reload()}
-}catch(err){alert(err.message)}});
-document.addEventListener("input",e=>{if(e.target.id==="invoiceSearch")drawInvoiceSearch()});
+function renderInvoice(p){
+  selectedTests=[];
+  p.innerHTML = head("Lab Invoice","Search me HB likhen, Admin wala HB aa jayega") + `<div class="panel"><div class="form-grid"><div>${input("Patient Name","pName","Patient")}</div><div>${input("Phone","pPhone","Phone")}</div></div></div><div class="panel"><h3>Select Test - Shared From Admin</h3><input class="field" id="invSearch" placeholder="Search Test... Type HB"><div id="invResults"></div><h3>Total: <span id="invTotal">Rs 0</span></h3><button class="btn green" id="saveInv">Save Invoice (Only Your Data)</button><p id="invMsg"></p></div>`;
+  drawInv();
+  $("invSearch").oninput = drawInv;
+  function drawInv(){
+    let q=( $("invSearch")?.value||"").toLowerCase();
+    let box=$("invResults"); if(!box) return;
+    box.innerHTML = Object.values(templates).filter(t=>t.name.toLowerCase().includes(q)).map(t=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span><b>${safe(t.name)}</b> - ${safe(t.unit)} - Range: ${safe(t.range)} - Rs ${money(t.price)}</span><button class="btn small" onclick="window.addTest('${t.id}')">Add</button></div>`).join("") || "<p style='text-align:center;color:#888'>No test found. Admin ne abhi HB nahi banaya.</p>";
+    box.innerHTML += selectedTests.map((t,i)=>`<div style="padding:7px;background:#f4f8fa;margin:5px">${safe(t.name)} - ${money(t.price)} <button class="btn red small" onclick="window.remTest(${i})">Remove</button></div>`).join("");
+    $("invTotal").textContent = "Rs "+money(selectedTests.reduce((s,t)=>s+Number(t.price||0),0));
+  }
+  window.drawInv = drawInv;
+  $("saveInv").onclick = async ()=>{
+    if(!val("pName")||!selectedTests.length) return alert("Patient + Test select karein");
+    await addDoc(collection(db,"patients"), {name:val("pName"), phone:val("pPhone"), tests:selectedTests, owner:currentUser.email, createdAt:Date.now()});
+    alert("Invoice saved! Ye sirf aapke account me save hua hai.");
+    nav("patients");
+  };
+}
+window.addTest = (id)=>{ let t=templates[id]; if(t && !selectedTests.find(x=>x.id===id)) selectedTests.push(t); window.drawInv(); };
+window.remTest = (i)=>{ selectedTests.splice(i,1); window.drawInv(); };
 
-// AUTH - ADMIN + FORGET + EYE
-$("togglePass").onclick=()=>{let p=$("password");p.type=p.type==="password"?"text":"password"};
-$("forgetBtn").onclick=()=>{let email=val("email");if(!email)return alert("Pehle Email likhein");let users=getUsers();if(!users[email])return alert("Is email ka account nahi bana.");let np=prompt("Naya Password likhein (min 6):");if(!np||np.length<6)return alert("Password min 6 harf ka ho.");users[email].password=np;saveUsers(users);alert("Password badal gaya! Ab naye password se Login karein.");$("password").value=np};
-function doAuth(isReg){let email=val("email"),pass=$("password").value;if(!email||pass.length<6){$("authMessage").textContent="Email aur min 6 harf ka password likhein.";return}let users=getUsers();if(isReg){if(email===ADMIN_EMAIL){users[email]={password:pass,status:"approved",createdAt:Date.now()};saveUsers(users);localStorage.setItem("alms_user",email);showApp(email);return}if(users[email]){$("authMessage").textContent="Ye account pehle se hai, Login karein.";return}users[email]={password:pass,status:"pending",createdAt:Date.now()};saveUsers(users);localStorage.setItem(dataKey(email),JSON.stringify({templates:{},patients:{},invoices:{},reports:{},expenses:{},staff:{},departments:{},doctors:{},remarks:{},messages:{},ledger:{},packages:{}}));$("authMessage").style.color="green";$("authMessage").textContent="Request Admin ko bhej di gayi hai! Admin Accept karega tab Login hoga.";return}else{if(!users[email]){$("authMessage").textContent="Account nahi bana, pehle Create Account karein.";return}if(users[email].password!==pass){$("authMessage").textContent="Password galat hai. Forget Password dabayen.";return}if(email!==ADMIN_EMAIL){if(users[email].status==="pending"){$("authMessage").textContent="Aapki Request abhi Pending hai, Admin ke Accept ka wait karein.";return}if(users[email].status==="declined"){$("authMessage").textContent="Admin ne aapki Request Decline kar di hai.";return}}localStorage.setItem("alms_user",email);showApp(email)}}
-$("loginBtn").onclick=()=>doAuth(false);
-$("registerBtn").onclick=()=>doAuth(true);
-$("logoutBtn").onclick=()=>{localStorage.removeItem("alms_user");location.reload()};
-if(currentUser && getUsers()[currentUser]) showApp(currentUser);
-</script></body></html>
+function renderPatients(p){
+  p.innerHTML = head("Patients","Only Your Patients - Dusre ka data nazar nahi aayega") + `<div class="panel"><div class="table-wrap"><table><tr><th>Name</th><th>Phone</th><th>Tests</th></tr>${Object.values(patients).map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.phone)}</td><td>${(x.tests||[]).map(t=>safe(t.name)).join(", ")}</td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">No patients yet.</td></tr>`}</table></div></div>`;
+}
+async function renderAdmin(p){
+  if(currentUser.email!==ADMIN_EMAIL){ p.innerHTML=head("Admin Panel","Only Admin can see this."); return; }
+  let snap = await getDocs(collection(db,"users"));
+  let list=[]; snap.forEach(d=>{ if(d.id!==ADMIN_EMAIL) list.push({email:d.id, ...d.data()}); });
+  p.innerHTML = head("Admin Panel - User Requests","Accept / Decline") + `<div class="panel">${list.map(u=>`<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee"><div><b>${safe(u.email)}</b> - ${safe(u.status)}</div><div><button class="btn green small" onclick="window.handleReq('${u.email}','approved')">Accept</button> <button class="btn red small" onclick="window.handleReq('${u.email}','declined')">Decline</button></div></div>`).join("")||"No requests"}</div>`;
+}
+window.handleReq = async (email,st)=>{ await updateDoc(doc(db,"users",email), {status:st}); alert(email+" -> "+st); renderPage(); };
+
+// AUTH
+$("togglePass").onclick=()=>{let p=$("password"); p.type=p.type==="password"?"text":"password";};
+$("forgetBtn").onclick=async()=>{ let e=val("email"); if(!e) return alert("Pehle Email likhen"); try{ await sendPasswordResetEmail(auth,e); alert("Password reset link Email par bhej di gayi hai. Inbox check karein."); }catch(err){ alert(err.message); } };
+$("registerBtn").onclick=async()=>{
+  try{
+    let e=val("email"), pw=$("password").value;
+    if(e===ADMIN_EMAIL){ let c=await createUserWithEmailAndPassword(auth,e,pw); await setDoc(doc(db,"users",e),{email:e,status:"approved",createdAt:Date.now()}); return; }
+    let cred=await createUserWithEmailAndPassword(auth,e,pw);
+    await setDoc(doc(db,"users",e),{email:e,status:"pending",createdAt:Date.now()});
+    $("authMessage").style.color="green"; $("authMessage").textContent="Request Admin ko bhej di gayi! Admin Accept karega tab Login hoga.";
+    await signOut(auth);
+  }catch(err){ $("authMessage").textContent=err.message; }
+};
+$("loginBtn").onclick=async()=>{
+  try{
+    let e=val("email"), pw=$("password").value;
+    let cred=await signInWithEmailAndPassword(auth,e,pw);
+    if(e!==ADMIN_EMAIL){
+      let snap=await getDoc(doc(db,"users",e));
+      let st=snap.data()?.status;
+      if(st==="pending"){ await signOut(auth); $("authMessage").textContent="Request abhi Pending hai, Admin ke Accept ka wait karein."; return; }
+      if(st==="declined"){ await signOut(auth); $("authMessage").textContent="Admin ne Request Decline kar di hai."; return; }
+    }
+  }catch(err){ $("authMessage").textContent=err.message; }
+};
+$("logoutBtn").onclick=()=> signOut(auth);
+document.querySelectorAll("[data-page]").forEach(b=> b.addEventListener("click", ()=> nav(b.dataset.page)) );
+
+onAuthStateChanged(auth, async (user)=>{
+  if(user){
+    // Agar user ka doc nahi hai to bana do (purane users ke liye)
+    let snap=await getDoc(doc(db,"users",user.email));
+    if(!snap.exists() && user.email!==ADMIN_EMAIL) await setDoc(doc(db,"users",user.email),{email:user.email,status:"pending",createdAt:Date.now()});
+    currentUser=user;
+    $("authScreen").classList.add("hidden"); $("app").classList.remove("hidden");
+    $("userEmail").textContent=user.email+(user.email===ADMIN_EMAIL?" (Admin)":"");
+    if(user.email===ADMIN_EMAIL) $("adminNavBtn").classList.remove("hidden"); else $("adminNavBtn").classList.add("hidden");
+    nav("dashboard");
+  } else {
+    currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden");
+  }
+});
+</script>
+</body>
+</html>
