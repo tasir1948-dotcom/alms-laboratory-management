@@ -1,171 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ALMS Laboratory Account</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103b55">
+<title>ALMS | Advanced Laboratory Management System</title>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2f5;color:#1e2e3a}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:min(450px,100%);background:#fff;padding:26px;border:1px solid #e1eaf0;border-radius:16px}.field{display:block;width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;margin:7px 0 14px}.btn{border:0;border-radius:8px;padding:11px 14px;background:#103b55;color:#fff;font-weight:bold;width:100%}.btn.green{background:#16a58a}.btn.red{background:#b42318}.btn.small{padding:7px 10px;font-size:12px;width:auto}.btn.light{background:#eef2f5;color:#103b55}
-.topbar{background:#fff;display:flex;align-items:center;gap:20px;padding:0 18px;height:62px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}.logo{font-size:26px;font-weight:900;color:#103b55}.topnav{display:flex;gap:18px;flex:1;overflow-x:auto;white-space:nowrap}.topnav button{border:0;background:none;font-size:15px;padding:20px 2px;color:#333}.topnav button.active{color:#1a6a9a;font-weight:bold;border-bottom:3px solid #1a6a9a}
-.main{padding:20px;max-width:1200px;margin:auto}.panel{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:16px;margin-bottom:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}label{font-size:13px;font-weight:bold}table{width:100%;border-collapse:collapse;min-width:500px}th,td{padding:10px 8px;border-bottom:1px solid #edf1f4;font-size:13px;text-align:left}th{background:#f4f8fa}
-.pass-wrap{position:relative}.eye{position:absolute;right:10px;top:10px;border:0;background:none;font-size:18px}
-.h-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.h-card{background:#fff;border:1px solid #e1eaf0;border-radius:10px;padding:16px;cursor:pointer}
-.menu-box{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:6px;margin-bottom:14px}.menu-head{padding:14px 12px;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between}.menu-item{padding:12px 16px;border-top:1px solid #f0f3f5;cursor:pointer;display:flex;justify-content:space-between}.menu-item:hover{background:#f4f8fa}.menu-item small{color:#888}
-.report{max-width:700px;margin:auto;background:#fff;padding:20px;border:1px solid #ddd}
-@media print{ .topbar,.no-print{display:none!important} .main{padding:0} }
+:root{--navy:#103b55;--blue:#176b91;--teal:#16a58a;--bg:#eef3f6;--line:#dfe8ed;--ink:#1e2e3a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#eaf2f6,#f8fbfc)}
+.auth-card{width:min(460px,100%);background:#fff;padding:30px;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #103b5518}
+.logo{font-size:27px;font-weight:900;color:var(--navy);letter-spacing:1px}.sublogo{color:#70818b;font-size:11px;letter-spacing:2px;font-weight:bold}
+h1{font-size:24px;margin:0 0 5px}h2{font-size:20px}.muted{color:#71818b;font-size:13px}.field{display:block;width:100%;padding:12px;border:1px solid #cbd8df;border-radius:9px;margin:7px 0 15px;background:#fff;min-height:43px}.field:focus{outline:2px solid #176b9130;border-color:var(--blue)}
+label{font-size:13px;font-weight:bold}.btn{border:0;border-radius:9px;padding:12px 15px;background:var(--navy);color:#fff;font-weight:bold}.btn:hover{filter:brightness(1.08)}.btn.full{width:100%}.btn.green{background:var(--teal)}.btn.red{background:#b42318}.btn.light{background:#edf3f6;color:var(--navy)}.btn.small{padding:7px 10px;font-size:12px}.auth-actions{display:grid;gap:9px;margin-top:8px}.message{font-size:13px;white-space:pre-wrap;margin:13px 0 0;color:#b42318}.pass-wrap{position:relative}.pass-wrap .field{padding-right:52px}.eye{position:absolute;right:8px;top:10px;border:0;background:none;font-size:18px}
+.topbar{background:#fff;display:flex;align-items:center;gap:22px;padding:0 20px;min-height:66px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.topnav{display:flex;gap:15px;flex:1;overflow-x:auto;white-space:nowrap}.topnav button{border:0;background:none;padding:23px 3px;color:#40515b}.topnav button.active{color:var(--blue);font-weight:bold;border-bottom:3px solid var(--blue)}.user-area{font-size:12px;display:flex;align-items:center;gap:10px}
+.main{padding:22px;max-width:1250px;margin:auto}.panel,.menu-box,.h-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.h-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.h-card{margin:0}.h-card h2{margin:9px 0 0}.menu-head,.menu-item{padding:12px;cursor:pointer;display:flex;justify-content:space-between}.menu-item{border-top:1px solid #edf1f4}.menu-item:hover{background:#f5f8fa}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:10px 8px;border-bottom:1px solid #edf1f4;font-size:13px;text-align:left}th{background:#f3f7f9}.table-wrap{overflow:auto}.report{max-width:850px;margin:auto;background:#fff;padding:25px;border:1px solid #dce4e8}.report-head{display:flex;justify-content:space-between;gap:18px}.report input{min-width:100px}.status{padding:4px 8px;border-radius:20px;background:#fff4d6;color:#855b00;font-size:12px}
+@media(max-width:760px){.topbar{align-items:flex-start;flex-wrap:wrap;padding:12px}.topnav{order:3;flex-basis:100%;gap:12px}.topnav button{padding:10px 2px}.user-area{margin-left:auto}.main{padding:12px}.h-cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.auth-card{padding:22px}.report{padding:14px}.report-head{display:block}}
+@media print{body{background:#fff}.topbar,.no-print{display:none!important}.main{padding:0}.report{border:0;max-width:none;padding:0}.report input{border:0}}
 </style>
 </head>
 <body>
-<div id="authScreen" class="auth-wrap"><div class="auth-card">
-<div class="logo">ALMS</div><h2>Laboratory Account</h2>
-<label>Email</label><input id="email" class="field" type="email" value="tasir1948@gmail.com">
-<label>Password</label><div class="pass-wrap"><input id="password" class="field" type="password" value="Bilal1122"><button class="eye" onclick="togglePass()" type="button">👁️</button></div>
-<button class="btn" onclick="doLogin()">Login</button>
-<button class="btn green" onclick="doRegister()" style="margin-top:10px">Create Account</button>
-<button class="btn light" onclick="sendRequest()" style="margin-top:10px">Send Request</button>
-<button class="btn light" onclick="forgetPass()" style="margin-top:10px">Forget Password</button>
-<button class="btn light" onclick="fixLogin()" style="margin-top:10px;border:1px dashed #b42318;color:#b42318">Login Nahi Ho Raha? Yahan Click Karein - Reset</button>
-<p id="authMessage" style="font-size:13px;color:#b42318;white-space:pre-wrap"></p>
-</div></div>
+<div id="authScreen" class="auth-wrap">
+ <div class="auth-card">
+  <div class="logo">ALMS</div><div class="sublogo">ADVANCED LABORATORY MANAGEMENT SYSTEM</div>
+  <h1 id="authTitle" style="margin-top:24px">Welcome Back</h1><p class="muted" id="authSub">Sign in to your laboratory workspace.</p>
+  <label>Email Address</label><input id="email" class="field" type="email" autocomplete="username" placeholder="name@laboratory.com">
+  <label>Password</label><div class="pass-wrap"><input id="password" class="field" type="password" autocomplete="current-password" placeholder="Enter password"><button class="eye" type="button" onclick="togglePass()" aria-label="Show password">👁</button></div>
+  <div class="auth-actions">
+   <button class="btn full" id="loginBtn" onclick="doLogin()">Sign In</button>
+   <button class="btn green full" id="registerBtn" onclick="doRegister()">Create Laboratory Account</button>
+   <button class="btn light full" onclick="forgetPass()">Forgot Password?</button>
+  </div>
+  <p class="muted" style="margin-top:14px">New accounts require administrator approval before accessing laboratory records.</p>
+  <p id="authMessage" class="message"></p>
+ </div>
+</div>
 <div id="app" class="hidden">
-<header class="topbar"><div class="logo">ALMS</div><nav class="topnav"><button data-page="dashboard" class="active" onclick="goPage('dashboard')">Dashboard</button><button data-page="labreport" onclick="goPage('labreport')">Lab Report</button><button data-page="templates" onclick="goPage('templates')">Lab Templates</button><button data-page="settings" onclick="goPage('settings')">My Settings</button><button data-page="admin" id="adminNavBtn" class="hidden" style="color:#b42318;font-weight:bold" onclick="goPage('admin')">Admin Panel</button></nav><div style="font-size:12px"><span id="userEmail"></span> <button class="btn red small" onclick="doLogout()">Logout</button></div></header>
-<main class="main"><div id="page"></div></main></div>
-<script>
+ <header class="topbar">
+  <div><div class="logo">ALMS</div><div class="sublogo">LAB MANAGEMENT</div></div>
+  <nav class="topnav">
+   <button data-page="dashboard" class="active" onclick="goPage('dashboard')">Dashboard</button>
+   <button data-page="invoice" onclick="goPage('invoice')">New Invoice</button>
+   <button data-page="patients" onclick="goPage('patients')">Patients / Reports</button>
+   <button data-page="tests" onclick="goPage('tests')">My Tests</button>
+   <button data-page="settings" onclick="goPage('settings')">Lab Settings</button>
+   <button data-page="admin" id="adminNavBtn" class="hidden" onclick="goPage('admin')">Admin Panel</button>
+  </nav>
+  <div class="user-area"><span id="userEmail"></span><button class="btn red small" onclick="doLogout()">Logout</button></div>
+ </header>
+ <main class="main"><div id="page"></div></main>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getDatabase, ref, get, set, update, onValue } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyAkEXBn1xtLESc08afRGmU27Dolc8coN0",
+ authDomain:"alms-laboratory-system.firebaseapp.com",
+ databaseURL:"https://alms-laboratory-system-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"alms-laboratory-system",
+ storageBucket:"alms-laboratory-system.firebasestorage.app",
+ messagingSenderId:"22790097309",
+ appId:"1:22790097309:web:99199b2774855231c38774",
+ measurementId:"G-G5TT49TLES"
+};
+const appFirebase=initializeApp(firebaseConfig), auth=getAuth(appFirebase), db=getDatabase(appFirebase);
+// Keep this email consistent with the administrator account you intend to use.
+// Admin permissions must ALSO be restricted by the Realtime Database rules and the admin UID.
 const ADMIN_EMAIL="tasir1948@gmail.com";
-const ADMIN_PASS="Bilal1122";
 const $=id=>document.getElementById(id);
-let currentUser=null, currentPage="dashboard", openMenu="dashboard", templates=[], patients=[], users=[], departments=[], settings={}, selectedTests=[], lastReportId="", dashFilter="all";
-try{ templates=JSON.parse(localStorage.getItem("alms_templates")||"[]"); patients=JSON.parse(localStorage.getItem("alms_patients")||"[]"); users=JSON.parse(localStorage.getItem("alms_users")||"[]"); departments=JSON.parse(localStorage.getItem("alms_depts")||"[]"); settings=JSON.parse(localStorage.getItem("alms_settings")||"{}"); }catch(e){ templates=[]; patients=[]; users=[]; departments=[]; settings={}; }
-// ADMIN KO HAMESHA APPROVED RAKHEN - PURANA PENDING DATA FIX KAR DO
-let adminUser = users.find(u=>u.email.toLowerCase()===ADMIN_EMAIL);
-if(!adminUser){ users.push({email:ADMIN_EMAIL, pass:ADMIN_PASS, status:"approved"}); }
-else { adminUser.pass=ADMIN_PASS; adminUser.status="approved"; }
-localStorage.setItem("alms_users", JSON.stringify(users));
-function mySettings(){ return settings[currentUser.email] || {labName:"ALMS LABORATORY", phone:"", address:"", footer:"Thank you for visiting our Laboratory."}; }
-function saveAll(){ localStorage.setItem("alms_templates",JSON.stringify(templates)); localStorage.setItem("alms_patients",JSON.stringify(patients)); localStorage.setItem("alms_users",JSON.stringify(users)); localStorage.setItem("alms_depts",JSON.stringify(departments)); localStorage.setItem("alms_settings",JSON.stringify(settings)); }
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]))}
+let currentUser=null, userData={tests:[],patients:[],settings:{labName:"ALMS LABORATORY",phone:"",address:"",footer:"Thank you for visiting our Laboratory."}}, currentPage="dashboard", selectedTests=[], lastReportId="", stopDataWatch=null;
+
+function msg(t,good=false){$("authMessage").style.color=good?"#13805e":"#b42318";$("authMessage").textContent=t}
+function val(id){return ($(id)?.value||"").trim()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return Number(n||0).toLocaleString("en-PK")}
-function val(id){return $(id)?.value?.trim()||""}
-function head(t,s=""){return `<div style="margin-bottom:14px"><h1 style="margin:0;font-size:24px">${safe(t)}</h1><div style="color:#888;font-size:13px">${safe(s)}</div></div>`}
-function input(l,id,ph="",type="text",v=""){return `<label>${safe(l)}</label><input class="field" id="${id}" type="${type}" placeholder="${safe(ph)}" value="${safe(v)}">`}
-function goPage(p, filter){ currentPage=p; if(filter) dashFilter=filter; document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p)); renderPage(); }
-function toggleMenu(m){ openMenu = openMenu===m ? "" : m; renderPage(); }
-function renderPage(){
-  let p=$("page"); if(!p) return;
-  if(currentPage==="templates") renderTemplates(p);
-  else if(currentPage==="invoice") renderInvoice(p);
-  else if(currentPage==="patients") renderPatients(p);
-  else if(currentPage==="report") renderReport(p);
-  else if(currentPage==="labreport") renderLabReport(p);
-  else if(currentPage==="department") renderDepartment(p);
-  else if(currentPage==="settings") renderSettings(p);
-  else if(currentPage==="admin") renderAdmin(p);
-  else renderDashboard(p);
-}
-function renderSettings(p){
-  let s=mySettings();
-  p.innerHTML = head("My Settings","Sirf AAP ka Header / Footer") + `<div class="panel"><h3>Edit Header</h3><div class="form-grid"><div>${input("Lab Name","setLabName","Lab ka naam", "text", s.labName)}</div><div>${input("Phone","setPhone","Phone", "text", s.phone)}</div></div>${input("Address","setAddress","Address", "text", s.address)}<h3>Edit Footer</h3><textarea id="setFooter" class="field" rows="3">${safe(s.footer)}</textarea><button class="btn green" onclick="saveSettings()">Save My Header / Footer</button></div>`;
-}
-function saveSettings(){ settings[currentUser.email]={labName:val("setLabName")||"ALMS LABORATORY", phone:val("setPhone"), address:val("setAddress"), footer:val("setFooter")}; saveAll(); alert("Save ho gaya!"); renderPage(); }
-function renderDashboard(p){
-  let my = patients.filter(x=>x.owner===currentUser.email);
-  let last7 = my.filter(x=> (Date.now()-(x.createdAt||Date.now())) < 7*24*60*60*1000);
-  let thisMonth = my.filter(x=>{ let d=new Date(x.createdAt||Date.now()); let now=new Date(); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear(); });
-  let showList = dashFilter==="7days" ? last7 : dashFilter==="monthly" ? thisMonth : dashFilter==="form" ? my : my;
-  p.innerHTML = head("Dashboard","ALMS | "+currentUser.email)
-    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('dashboard')">Dashboard <span>${openMenu==="dashboard"?"▲":"▼"}</span></div>${openMenu==="dashboard" ? `<div class="menu-item" onclick="goPage('dashboard','all')">Total Test <small>${templates.length}</small></div><div class="menu-item" onclick="goPage('dashboard','form')">Form <small>${my.length} - Sirf Aapke</small></div><div class="menu-item" onclick="goPage('dashboard','monthly')">Monthly Record <small>${thisMonth.length}</small></div><div class="menu-item" onclick="goPage('dashboard','7days')">7 Days Record <small>${last7.length}</small></div>`:""}</div>`
-    + `<div class="menu-box"><div class="menu-head" onclick="toggleMenu('labreport')">Lab Report <span>${openMenu==="labreport"?"▲":"▼"}</span></div>${openMenu==="labreport" ? `<div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('labreport')">Lab Adding <small>›</small></div>`:""}</div>`
-    + `<div class="h-cards"><div class="h-card"><small>Total Test</small><h2>${templates.length}</h2></div><div class="h-card"><small>Mere Patients - Sirf Mere</small><h2>${my.length}</h2></div><div class="h-card"><small>Account</small><h2 style="font-size:14px">${currentUser.email===ADMIN_EMAIL?"Admin":"User"}</h2></div></div>`
-    + `<div class="panel"><h3>${dashFilter==="7days"?"7 Days Record":dashFilter==="monthly"?"Monthly Record":dashFilter==="form"?"Form - Sirf Aapka":"Total Test"}</h3>${dashFilter==="all" ? `<table><tr><th>Test</th><th>Price</th></tr>${templates.map(t=>`<tr><td><b>${safe(t.name)}</b></td><td>${money(t.price)}</td></tr>`).join("")||`<tr><td colspan="2" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table>` : `<table><tr><th>Report ID</th><th>Name</th><th>Tests</th></tr>${showList.map(x=>`<tr><td>${safe(x.id)}</td><td>${safe(x.name)}</td><td>${safe(x.tests)}</td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">Koi Record nahi hai</td></tr>`}</table>`}</div>`;
-}
-function renderLabReport(p){ p.innerHTML = head("Lab Report","Lab ka Sab Kuch") + `<div class="menu-box"><div class="menu-head">Lab Report - Sab Option</div><div class="menu-item" onclick="goPage('invoice')">Lab Invoice <small>›</small></div><div class="menu-item" onclick="goPage('templates')">Lab Template <small>›</small></div><div class="menu-item" onclick="goPage('department')">Lab Department <small>›</small></div><div class="menu-item" onclick="goPage('patients')">Lab Adding / All Reports <small>›</small></div><div class="menu-item" onclick="goPage('report')">Print / Verify Report <small>›</small></div></div>`; }
-function renderDepartment(p){ p.innerHTML = head("Lab Department","Department Add Karein") + `<div class="panel"><div class="form-grid"><div>${input("Department Name","deptName","e.g. Hematology")}</div><div>${input("Incharge","deptHead","Incharge Name")}</div></div><button class="btn green" onclick="saveDept()">Add Department</button></div><div class="panel"><table><tr><th>Department</th><th>Incharge</th><th>Action</th></tr>${departments.map((d,i)=>`<tr><td><b>${safe(d.name)}</b></td><td>${safe(d.head)}</td><td><button class="btn red small" onclick="delDept(${i})">Delete</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">Koi Department nahi hai</td></tr>`}</table></div>`; }
-function saveDept(){ if(!val("deptName")) return alert("Department Name likhen"); departments.push({name:val("deptName"), head:val("deptHead")}); saveAll(); alert("Department Add ho gaya!"); renderPage(); }
-function delDept(i){ departments.splice(i,1); saveAll(); renderPage(); }
-function renderTemplates(p){
-  let isAdmin = currentUser.email===ADMIN_EMAIL;
-  p.innerHTML = head("Lab Templates", isAdmin ? "ADMIN - Pura Ikhtiyar" : "Lab Tests") + `<div class="panel"><button class="btn" onclick="showBox('t')">+ Add Template</button> <button class="btn green" onclick="showBox('test')" style="margin-top:8px">+ Add Test</button><div id="boxTemplate" class="hidden" style="margin-top:14px"><div class="form-grid"><div>${input("Template Name","tName","Template ka naam")}</div><div>${input("Category","tCat","Category")}</div></div><button class="btn green" onclick="saveTemplate()">Save Template</button></div><div id="boxTest" class="hidden" style="margin-top:14px"><div class="form-grid"><div>${input("Test Name","testName","Test ka naam")}</div><div>${input("Price","testPrice","Price","number")}</div><div>${input("Unit","testUnit","Unit")}</div><div>${input("Normal Range","testRange","Normal Range")}</div></div><button class="btn green" onclick="saveTest()">Save Test</button></div></div><div class="panel"><table><tr><th>Test</th><th>Unit</th><th>Range</th><th>Price</th><th>Action</th></tr>${templates.map((t,i)=>`<tr><td><b>${safe(t.name)}</b></td><td>${safe(t.unit)}</td><td>${safe(t.range)}</td><td>${money(t.price)}</td><td>${isAdmin?`<button class="btn red small" onclick="delTemplate(${i})">Delete</button>`:`-`}</td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center">Abhi koi Test nahi hai</td></tr>`}</table></div>`;
-}
-function showBox(which){ $("boxTemplate").classList.toggle("hidden", which!=="t"); $("boxTest").classList.toggle("hidden", which!=="test"); }
-function saveTemplate(){ if(currentUser.email!==ADMIN_EMAIL) return alert("Sirf Admin Template bana sakta hai"); if(!val("tName")) return alert("Template Name likhen"); templates.push({name:val("tName"), price:0, unit:"", range:"", isTemplate:true}); saveAll(); alert("Template Save ho gaya!"); renderPage(); }
-function saveTest(){ if(currentUser.email!==ADMIN_EMAIL) return alert("Sirf Admin Test bana sakta hai"); if(!val("testName")) return alert("Test Name likhen"); templates.push({name:val("testName"), price:Number(val("testPrice")||0), unit:val("testUnit"), range:val("testRange")}); saveAll(); alert("Test Save ho gaya!"); renderPage(); }
-function delTemplate(i){ if(currentUser.email!==ADMIN_EMAIL) return alert("Sirf Admin Delete kar sakta hai"); if(confirm("Delete?")){ templates.splice(i,1); saveAll(); renderPage(); } }
-function renderInvoice(p){ selectedTests=[]; p.innerHTML = head("Lab Invoice","") + `<div class="panel"><div class="form-grid"><div>${input("Patient Name","pName","Patient")}</div><div>${input("Phone","pPhone","Phone")}</div></div></div><div class="panel"><h3>Select Test</h3><input class="field" id="invSearch" placeholder="Search Test..." oninput="drawInv()"><div id="invResults"></div><h3>Total: <span id="invTotal">Rs 0</span></h3><button class="btn green" onclick="saveInvoice()">Save Invoice + Report Banayen</button></div>`; drawInv(); }
-function drawInv(){ let q=( $("invSearch")?.value||"").toLowerCase(); let box=$("invResults"); if(!box) return; box.innerHTML = templates.filter(t=>!t.isTemplate && t.name.toLowerCase().includes(q)).map((t)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span><b>${safe(t.name)}</b> - ${safe(t.unit)} - Rs ${money(t.price)}</span><button class="btn small" onclick="addTest(${templates.indexOf(t)})">Add</button></div>`).join("") || "<p style='text-align:center;color:#888'>No test found.</p>"; box.innerHTML += selectedTests.map((t,i)=>`<div style="padding:7px;background:#f4f8fa;margin:5px">${safe(t.name)} - ${money(t.price)} <button class="btn red small" onclick="remTest(${i})">Remove</button></div>`).join(""); let tot=$("invTotal"); if(tot) tot.textContent="Rs "+money(selectedTests.reduce((s,t)=>s+Number(t.price||0),0)); }
-function addTest(i){ let t=templates[i]; if(t && !selectedTests.includes(t)) selectedTests.push(t); drawInv(); }
-function remTest(i){ selectedTests.splice(i,1); drawInv(); }
-function saveInvoice(){ if(!val("pName")||!selectedTests.length) return alert("Patient + Test select karein"); let id="ALMS-"+Date.now().toString().slice(-6); let isOnline=navigator.onLine; lastReportId=id; patients.push({id:id, name:val("pName"), phone:val("pPhone"), tests:selectedTests.map(t=>t.name).join(", "), price:selectedTests.reduce((s,t)=>s+Number(t.price||0),0), owner:currentUser.email, date:new Date().toLocaleDateString("en-PK"), createdAt:Date.now(), mode:isOnline?"online":"offline", hasBarcode:isOnline}); saveAll(); alert("Report Save ho gaya!"); goPage("report"); }
-function renderPatients(p){ let my=patients.filter(x=>x.owner===currentUser.email); p.innerHTML = head("Patients / All Reports","Sirf AAPKE Patients") + `<div class="panel"><table><tr><th>Report ID</th><th>Name</th><th>Action</th></tr>${my.map((x)=>`<tr><td><b>${safe(x.id||"-")}</b></td><td>${safe(x.name)}</td><td><button class="btn small" onclick="openReport('${safe(x.id)}')">Report Dekhen</button></td></tr>`).join("")||`<tr><td colspan="3" style="text-align:center">No patients yet.</td></tr>`}</table></div>`; }
-function openReport(id){ lastReportId=id; goPage("report"); }
-function renderReport(p){
-  let pat = patients.find(x=>x.id===lastReportId && x.owner===currentUser.email) || patients.filter(x=>x.owner===currentUser.email).slice(-1)[0];
-  if(!pat){ p.innerHTML=head("Test Report","Pehle Invoice Banayen"); return; }
-  let s=mySettings(); let verifyUrl = location.href.split("?")[0] + "?report=" + encodeURIComponent(pat.id);
-  let barcodeHTML = pat.hasBarcode ? `<svg id="barcode"></svg><div style="font-size:11px">${safe(pat.id)}</div><canvas id="qrcode" width="100" height="100" style="margin-top:8px"></canvas>` : `<div style="border:1px dashed #f59e0b;padding:12px;font-size:12px;background:#fffbeb;border-radius:8px">Offline Report</div>`;
-  p.innerHTML = `<div class="report"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${safe(s.labName)}</h2><p style="margin:2px;color:#666">${safe(s.address)} | ${safe(s.phone)}</p><p><b>Report ID:</b> ${safe(pat.id)}<br><b>Patient:</b> ${safe(pat.name)}<br><b>Phone:</b> ${safe(pat.phone)}<br><b>Date:</b> ${safe(pat.date)}</p></div><div style="text-align:center">${barcodeHTML}</div></div><hr><table><tr><th>Test</th><th>Result</th><th>Normal Range</th></tr>${pat.tests.split(", ").map(t=>`<tr><td><b>${safe(t)}</b></td><td><input class="field" placeholder="Result likhen" style="margin:0"></td><td>-</td></tr>`).join("")}</table><hr><p style="font-size:12px;text-align:center">${safe(s.footer)}</p><div class="no-print" style="margin-top:14px"><button class="btn" onclick="window.print()">Print Report</button> ${pat.hasBarcode?`<button class="btn green" onclick="copyLink('${safe(verifyUrl)}')" style="margin-top:8px">Copy Online Link</button>`:""} <button class="btn" onclick="goPage('settings')" style="margin-top:8px">Edit Header / Footer</button></div></div>`;
-  if(pat.hasBarcode){ setTimeout(()=>{ try{ JsBarcode("#barcode", pat.id, {format:"CODE128", width:1.5, height:40, displayValue:false}); }catch(e){} try{ QRCode.toCanvas(document.getElementById("qrcode"), verifyUrl, {width:100}); }catch(e){} },100); }
-}
-function copyLink(l){ navigator.clipboard?.writeText(l); alert("Online Link Copy ho gaya!"); }
-function renderAdmin(p){ if(currentUser.email!==ADMIN_EMAIL){ p.innerHTML=head("Admin Panel","Only Admin"); return; } p.innerHTML=head("Admin Panel - PURA IKHTIYAR","") + `<div class="panel"><h3>User Requests</h3>${users.filter(u=>u.email!==ADMIN_EMAIL).map((u)=>`<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee"><div><b>${safe(u.email)}</b> - ${safe(u.status)}</div><div><button class="btn green small" onclick="handleReq(${users.indexOf(u)},'approved')">Accept</button> <button class="btn red small" onclick="handleReq(${users.indexOf(u)},'declined')">Decline</button></div></div>`).join("")||"No requests"}</div>`; }
-function handleReq(i,st){ users[i].status=st; saveAll(); alert(users[i].email+" -> "+st); renderPage(); }
-function togglePass(){ let p=$("password"); p.type=p.type==="password"?"text":"password"; }
-function doLogin(){
-  let e=val("email"), pw=$("password").value;
-  // ADMIN KE LIYE DIRECT LOGIN - KABHI NAHI RUKEGA
-  if(e.toLowerCase()===ADMIN_EMAIL && pw===ADMIN_PASS){
-    currentUser={email:ADMIN_EMAIL}; showApp(); return;
-  }
-  if(!e||!pw){ $("authMessage").textContent="Email aur Password likhen"; return; }
-  let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase() && x.pass===pw);
-  if(!u){ $("authMessage").textContent="Email ya Password galat hai.\nAapne likha: "+e+" / "+pw+"\nAgar pehli dafa hai to Create Account dabayen."; return; }
-  if(u.status==="pending"){ $("authMessage").textContent="Request abhi Pending hai."; return; }
-  if(u.status==="declined"){ $("authMessage").textContent="Admin ne Request Decline kar di hai."; return; }
-  currentUser={email:u.email}; showApp();
-}
-function fixLogin(){
-  // PURANA KHARAB DATA SAAF KAR DO - PHIR LOGIN PAKKA HOGA
-  localStorage.removeItem("alms_users");
-  users=[{email:ADMIN_EMAIL, pass:ADMIN_PASS, status:"approved"}];
-  localStorage.setItem("alms_users", JSON.stringify(users));
-  $("email").value=ADMIN_EMAIL; $("password").value=ADMIN_PASS;
-  $("authMessage").style.color="green";
-  $("authMessage").textContent="Fix ho gaya! Ab Login dabayen.";
-  alert("Fix ho gaya! Ab Login dabayen, ab foran khulega.");
-}
-function doRegister(){
-  let e=val("email"), pw=$("password").value;
-  if(!e||pw.length<6){ $("authMessage").textContent="Email aur 6 se bara Password likhen"; return; }
-  let ex=users.find(u=>u.email.toLowerCase()===e.toLowerCase());
-  if(ex){ $("authMessage").textContent="Ye account pehle se bana hua hai, Login dabayen"; return; }
-  let st = e.toLowerCase()===ADMIN_EMAIL ? "approved" : "pending";
-  users.push({email:e, pass:pw, status:st}); saveAll();
-  if(st==="approved"){ currentUser={email:e}; showApp(); }
-  else { $("authMessage").style.color="green"; $("authMessage").textContent="Account ban gaya! Ab Send Request dabayen."; }
-}
-function sendRequest(){
-  let e=val("email");
-  if(!e){ $("authMessage").textContent="Pehle Email likhen"; return; }
-  let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase());
-  if(!u){ $("authMessage").textContent="Pehle Create Account dabayen, phir Send Request dabayen."; return; }
-  u.status="pending"; saveAll();
-  $("authMessage").style.color="green";
-  $("authMessage").textContent="Request Admin ko bhej di gayi!";
-}
-function forgetPass(){
-  let e=val("email");
-  if(!e){ $("authMessage").textContent="Pehle apni Email likhen"; return; }
-  let u=users.find(x=>x.email.toLowerCase()===e.toLowerCase());
-  if(!u){ $("authMessage").textContent="Is Email ka koi Account nahi hai."; return; }
-  let code = Math.floor(100000 + Math.random()*900000);
-  localStorage.setItem("alms_reset_"+e.toLowerCase(), code);
-  $("authMessage").style.color="green";
-  $("authMessage").textContent="Forget Password Code: "+code;
-  alert("Forget Password Code: "+code);
-}
-function doLogout(){ currentUser=null; $("authScreen").classList.remove("hidden"); $("app").classList.add("hidden"); }
-function showApp(){ $("authScreen").classList.add("hidden"); $("app").classList.remove("hidden"); $("userEmail").textContent=currentUser.email+(currentUser.email===ADMIN_EMAIL?" (Admin)":" (User)"); if(currentUser.email===ADMIN_EMAIL) $("adminNavBtn").classList.remove("hidden"); else $("adminNavBtn").classList.add("hidden"); goPage("dashboard"); }
+function makeId(){return "ALMS-"+Date.now().toString().slice(-8)}
+function userRoot(){return "users/"+currentUser.uid+"/data"}
+function saveData(){return set(ref(db,userRoot()),userData)}
+function heading(t,s=""){return `<div style="margin-bottom:16px"><h1>${esc(t)}</h1><div class="muted">${esc(s)}</div></div>`}
+function field(label,id,placeholder="",type="text",value=""){return `<label>${esc(label)}</label><input class="field" id="${id}" type="${type}" placeholder="${esc(placeholder)}" value="${esc(value)}">`}
+function goPage(p){currentPage=p;document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));renderPage()}
+function togglePass(){const p=$("password");p.type=p.type==="password"?"text":"password"}
+function toggleAuthBusy(b){["loginBtn","registerBtn"].forEach(id=>$(id).disabled=b)}
+async function doLogin(){const email=val("email"),password=$("password").value;if(!email||!password)return msg("Email and password are required.");toggleAuthBusy(true);try{await signInWithEmailAndPassword(auth,email,password);msg("")}catch(e){msg(authError(e))}finally{toggleAuthBusy(false)}}
+async function doRegister(){const email=val("email"),password=$("password").value;if(!email||password.length<6)return msg("Enter a valid email and a password with at least 6 characters.");toggleAuthBusy(true);try{const cred=await createUserWithEmailAndPassword(auth,email,password);await set(ref(db,"accessRequests/"+cred.user.uid),{email:email.toLowerCase(),status:"pending",requestedAt:Date.now()});await set(ref(db,"users/"+cred.user.uid+"/profile"),{email:email.toLowerCase(),createdAt:Date.now()});await signOut(auth);msg("Account created. Your access request has been sent to the administrator. Please wait for approval.",true)}catch(e){msg(authError(e))}finally{toggleAuthBusy(false)}}
+async function forgetPass(){const email=val("email");if(!email)return msg("Enter your email address first.");try{await sendPasswordResetEmail(auth,email);msg("If this email has an account, Firebase has sent a password reset email. Check your inbox and spam folder.",true)}catch(e){msg(authError(e))}}
+function authError(e){const m={"auth/invalid-credential":"Email or password is incorrect.","auth/email-already-in-use":"This email already has an account. Please sign in.","auth/weak-password":"Choose a password with at least 6 characters.","auth/invalid-email":"Please enter a valid email address.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/network-request-failed":"Network error. Check your internet connection."};return m[e.code]||e.message||"Something went wrong."}
+async function doLogout(){if(stopDataWatch){stopDataWatch();stopDataWatch=null}await signOut(auth)}
+onAuthStateChanged(auth,async user=>{if(stopDataWatch){stopDataWatch();stopDataWatch=null}currentUser=user;if(!user){$("authScreen").classList.remove("hidden");$("app").classList.add("hidden");return}try{const isAdmin=user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();if(!isAdmin){const snap=await get(ref(db,"approvedUsers/"+user.uid));if(snap.val()!==true){$("authScreen").classList.remove("hidden");$("app").classList.add("hidden");await signOut(auth);msg("Your account is waiting for administrator approval. Please contact the ALMS administrator.");return}}await loadWorkspace()}catch(e){$("authScreen").classList.remove("hidden");$("app").classList.add("hidden");msg("Could not load account data: "+e.message)}});
+async function loadWorkspace(){const snap=await get(ref(db,userRoot()));const d=snap.val()||{};userData={tests:Array.isArray(d.tests)?d.tests:[],patients:Array.isArray(d.patients)?d.patients:[],settings:d.settings||{labName:"ALMS LABORATORY",phone:"",address:"",footer:"Thank you for visiting our Laboratory."}};if(!snap.exists())await saveData();$("authScreen").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=currentUser.email+(currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()?" · Admin":"");$("adminNavBtn").classList.toggle("hidden",currentUser.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase());goPage("dashboard");stopDataWatch=onValue(ref(db,userRoot()),s=>{if(!s.exists())return;const d=s.val()||{};userData={tests:Array.isArray(d.tests)?d.tests:[],patients:Array.isArray(d.patients)?d.patients:[],settings:d.settings||userData.settings};if(currentPage!=="invoice")renderPage()})}
+function renderPage(){const p=$("page");if(!p)return;({dashboard:renderDashboard,invoice:renderInvoice,patients:renderPatients,tests:renderTests,settings:renderSettings,admin:renderAdmin}[currentPage]||renderDashboard)(p)}
+function renderDashboard(p){const patients=userData.patients||[],tests=userData.tests||[];p.innerHTML=heading("Laboratory Dashboard","Your private laboratory workspace")+
+`<div class="h-cards"><div class="h-card"><span class="muted">Total Patients</span><h2>${patients.length}</h2></div><div class="h-card"><span class="muted">Available Tests</span><h2>${tests.length}</h2></div><div class="h-card"><span class="muted">Total Reports</span><h2>${patients.length}</h2></div></div>
+<div class="panel" style="margin-top:15px"><h2>Quick Actions</h2><button class="btn" onclick="goPage('invoice')">+ Create New Invoice</button> <button class="btn green" onclick="goPage('tests')">Manage My Tests</button></div>
+<div class="panel"><h2>Recent Patient Reports</h2>${patientTable(patients.slice().reverse().slice(0,8))}</div>`}
+function patientTable(rows){return `<div class="table-wrap"><table><tr><th>Report ID</th><th>Patient</th><th>Age</th><th>Gender</th><th>Phone</th><th>Date</th><th>Action</th></tr>${rows.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.age)}</td><td>${esc(x.gender)}</td><td>${esc(x.phone)}</td><td>${esc(x.date)}</td><td><button class="btn small" onclick="openReport('${esc(x.id)}')">Open</button></td></tr>`).join("")||`<tr><td colspan="7">No patient records yet.</td></tr>`}</table></div>`}
+function renderPatients(p){p.innerHTML=heading("Patients & Reports","Only records saved in your signed-in laboratory account")+`<div class="panel">${patientTable(userData.patients.slice().reverse())}</div>`}
+function renderTests(p){p.innerHTML=heading("My Laboratory Tests","Tests and prices belong only to this account")+`<div class="panel"><div class="form-grid"><div>${field("Test Name","testName","e.g. CBC")}</div><div>${field("Price","testPrice","0","number")}</div><div>${field("Unit","testUnit","e.g. g/dL")}</div><div>${field("Normal Range","testRange","Enter reference range")}</div><div><label>Department</label><select class="field" id="testDept"><option>Hematology</option><option>Biochemistry</option><option>Serology</option><option>Microbiology</option><option>Other</option></select></div></div><button class="btn green" onclick="addTest()">Save Test</button></div><div class="panel"><div class="table-wrap"><table><tr><th>Test</th><th>Department</th><th>Unit</th><th>Normal Range</th><th>Price</th><th>Action</th></tr>${userData.tests.map((t,i)=>`<tr><td>${esc(t.name)}</td><td>${esc(t.department)}</td><td>${esc(t.unit)}</td><td>${esc(t.range)}</td><td>Rs ${money(t.price)}</td><td><button class="btn red small" onclick="deleteTest(${i})">Delete</button></td></tr>`).join("")||`<tr><td colspan="6">No tests added yet.</td></tr>`}</table></div></div>`}
+async function addTest(){if(!val("testName"))return alert("Enter test name.");userData.tests.push({name:val("testName"),price:Number(val("testPrice")||0),unit:val("testUnit"),range:val("testRange"),department:val("testDept")});await saveData();renderPage()}
+async function deleteTest(i){if(!confirm("Delete this test?"))return;userData.tests.splice(i,1);await saveData();renderPage()}
+function renderInvoice(p){selectedTests=[];p.innerHTML=heading("New Patient Invoice","Enter patient details and select one or more laboratory tests")+`<div class="panel"><h2>Patient Information</h2><div class="form-grid"><div>${field("Patient Full Name","pName","Patient name")}</div><div>${field("Age","pAge","e.g. 35","number")}</div><div><label>Gender</label><select class="field" id="pGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div><div>${field("Phone Number","pPhone","03xxxxxxxxx","tel")}</div><div>${field("Referring Doctor","pDoctor","Doctor name")}</div><div>${field("Department","pDepartment","e.g. Hematology")}</div></div></div>
+<div class="panel"><h2>Select Laboratory Tests</h2><input class="field" id="testSearch" placeholder="Search tests..." oninput="drawInvoiceTests()"><div id="testResults"></div><div id="selectedTestList" style="margin-top:12px"></div><h2>Total: <span id="invoiceTotal">Rs 0</span></h2><button class="btn green" onclick="saveInvoice()">Save Invoice & Create Report</button></div>`;drawInvoiceTests()}
+function drawInvoiceTests(){const q=(val("testSearch")).toLowerCase(),box=$("testResults");if(!box)return;box.innerHTML=userData.tests.filter(t=>t.name.toLowerCase().includes(q)).map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px;border-bottom:1px solid #edf1f4"><span><b>${esc(t.name)}</b> · ${esc(t.department)} · Rs ${money(t.price)}</span><button class="btn small" onclick="selectTest('${esc(t.id||t.name)}')">Add</button></div>`).join("")||`<p class="muted">No matching tests. Add tests in My Tests first.</p>`;drawSelected()}
+function selectTest(key){const t=userData.tests.find(x=>(x.id||x.name)===key);if(t&&!selectedTests.some(x=>x.name===t.name))selectedTests.push({...t});drawSelected()}
+function removeSelected(i){selectedTests.splice(i,1);drawSelected()}
+function drawSelected(){const box=$("selectedTestList");if(!box)return;box.innerHTML=selectedTests.map((t,i)=>`<div style="padding:8px;background:#f2f7f9;margin:5px 0;display:flex;justify-content:space-between"><span>${esc(t.name)} — Rs ${money(t.price)}</span><button class="btn red small" onclick="removeSelected(${i})">Remove</button></div>`).join("");$("invoiceTotal").textContent="Rs "+money(selectedTests.reduce((s,t)=>s+Number(t.price||0),0))}
+async function saveInvoice(){if(!val("pName")||!val("pAge")||!val("pGender")||!selectedTests.length)return alert("Patient name, age, gender and at least one test are required.");const patient={id:makeId(),name:val("pName"),age:val("pAge"),gender:val("pGender"),phone:val("pPhone"),doctor:val("pDoctor"),department:val("pDepartment"),tests:selectedTests.map(t=>({name:t.name,price:Number(t.price||0),unit:t.unit||"",range:t.range||"",department:t.department||""})),total:selectedTests.reduce((s,t)=>s+Number(t.price||0),0),date:new Date().toLocaleDateString("en-PK"),createdAt:Date.now()};userData.patients.push(patient);try{await saveData();lastReportId=patient.id;goPage("patients")}catch(e){alert("Could not save invoice: "+e.message)}}
+function openReport(id){lastReportId=id;renderReportPage()}
+function renderReportPage(){const p=$("page"),pat=userData.patients.find(x=>x.id===lastReportId);if(!pat){p.innerHTML=heading("Report","Report not found");return}const s=userData.settings||{},verifyUrl=location.href.split("?")[0]+"?report="+encodeURIComponent(pat.id);p.innerHTML=`<div class="report"><div class="report-head"><div><h1>${esc(s.labName||"ALMS LABORATORY")}</h1><p>${esc(s.address||"")} ${s.phone?" | "+esc(s.phone):""}</p><p><b>Report ID:</b> ${esc(pat.id)}<br><b>Patient:</b> ${esc(pat.name)}<br><b>Age:</b> ${esc(pat.age)} &nbsp; <b>Gender:</b> ${esc(pat.gender)}<br><b>Phone:</b> ${esc(pat.phone)}<br><b>Doctor:</b> ${esc(pat.doctor)}<br><b>Department:</b> ${esc(pat.department)}<br><b>Date:</b> ${esc(pat.date)}</p></div><div style="text-align:center"><svg id="barcode"></svg><canvas id="qrcode" width="110" height="110"></canvas></div></div><hr><div class="table-wrap"><table><tr><th>Test</th><th>Result</th><th>Unit</th><th>Normal Range</th></tr>${(pat.tests||[]).map((t,i)=>`<tr><td><b>${esc(t.name)}</b></td><td><input class="field result-input" data-index="${i}" placeholder="Enter result" style="margin:0"></td><td>${esc(t.unit)}</td><td>${esc(t.range)}</td></tr>`).join("")}</table></div><p><b>Total Invoice:</b> Rs ${money(pat.total)}</p><hr><p style="text-align:center;font-size:12px">${esc(s.footer||"Thank you for visiting our Laboratory.")}</p><div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="window.print()">Print Report</button><button class="btn green" onclick="copyReportLink('${esc(verifyUrl)}')">Copy Verification Link</button><button class="btn light" onclick="goPage('patients')">Back to Patients</button></div></div>`;try{JsBarcode("#barcode",pat.id,{format:"CODE128",width:1.5,height:42,displayValue:true});QRCode.toCanvas($("qrcode"),verifyUrl,{width:110})}catch(e){}}
+async function copyReportLink(url){try{await navigator.clipboard.writeText(url);alert("Verification link copied.")}catch(e){prompt("Copy this link:",url)}}
+function renderSettings(p){const s=userData.settings||{};p.innerHTML=heading("Laboratory Settings","These details appear on your printed reports")+`<div class="panel"><div class="form-grid"><div>${field("Laboratory Name","labName","Lab name","text",s.labName||"")}</div><div>${field("Phone Number","labPhone","Phone","text",s.phone||"")}</div></div>${field("Address","labAddress","Laboratory address","text",s.address||"")}<label>Report Footer</label><textarea class="field" id="labFooter" rows="3">${esc(s.footer||"")}</textarea><button class="btn green" onclick="saveSettings()">Save Settings</button></div>`}
+async function saveSettings(){userData.settings={labName:val("labName")||"ALMS LABORATORY",phone:val("labPhone"),address:val("labAddress"),footer:val("labFooter")};await saveData();alert("Laboratory settings saved.");renderPage()}
+function renderAdmin(p){if(currentUser.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){p.innerHTML=heading("Access Denied","Administrator only");return}p.innerHTML=heading("Admin Panel","Approve or reject laboratory account requests")+`<div class="panel"><div id="requestsList">Loading requests...</div></div>`;onValue(ref(db,"accessRequests"),snap=>{if(currentPage!=="admin")return;const rows=Object.entries(snap.val()||{});$("requestsList").innerHTML=rows.map(([uid,r])=>`<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding:12px 0;flex-wrap:wrap"><div><b>${esc(r.email)}</b><br><small>${esc(r.status||"pending")}</small></div><div><button class="btn green small" onclick="approveUser('${uid}')">Approve</button> <button class="btn red small" onclick="rejectUser('${uid}')">Reject</button></div></div>`).join("")||"No account requests."})}
+async function approveUser(uid){try{await set(ref(db,"approvedUsers/"+uid),true);await update(ref(db,"accessRequests/"+uid),{status:"approved",reviewedAt:Date.now()});alert("User approved.")}catch(e){alert("Approval failed: "+e.message+" — check Realtime Database rules.")}}
+async function rejectUser(uid){try{await set(ref(db,"approvedUsers/"+uid),false);await update(ref(db,"accessRequests/"+uid),{status:"rejected",reviewedAt:Date.now()});alert("Request rejected.")}catch(e){alert("Action failed: "+e.message)}}
+window.doLogin=doLogin;window.doRegister=doRegister;window.forgetPass=forgetPass;window.togglePass=togglePass;window.doLogout=doLogout;window.goPage=goPage;window.addTest=addTest;window.deleteTest=deleteTest;window.selectTest=selectTest;window.removeSelected=removeSelected;window.saveInvoice=saveInvoice;window.openReport=openReport;window.copyReportLink=copyReportLink;window.saveSettings=saveSettings;window.approveUser=approveUser;window.rejectUser=rejectUser;
 </script>
 </body>
 </html>
