@@ -70,7 +70,11 @@ const firebaseConfig = {
 const appFirebase=initializeApp(firebaseConfig), auth=getAuth(appFirebase), db=getDatabase(appFirebase);
 // Keep this email consistent with the administrator account you intend to use.
 // Admin permissions must ALSO be restricted by the Realtime Database rules and the admin UID.
-const ADMIN_EMAIL="tasir1948@gmail.com";
+const ADMIN_UID="2wP2qDvhyyeZ0YYWkeMKuKPkVOH2";
+
+function isAdminUser(){
+  return currentUser?.uid === ADMIN_UID;
+}
 const $=id=>document.getElementById(id);
 let currentUser=null, userData={tests:[],patients:[],settings:{labName:"ALMS LABORATORY",phone:"",address:"",footer:"Thank you for visiting our Laboratory."}}, currentPage="dashboard", selectedTests=[], lastReportId="", stopDataWatch=null;
 
