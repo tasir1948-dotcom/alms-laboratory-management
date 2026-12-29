@@ -76,7 +76,7 @@ function isAdminUser(){
   return currentUser?.uid === ADMIN_UID;
 }
 const $=id=>document.getElementById(id);
-let currentUser=null, userData={tests:[],patients:[],settings:{labName:"ALMS LABORATORY",phone:"",address:"",footer:"Thank you for visiting our Laboratory."}}, currentPage="dashboard", selectedTests=[], lastReportId="", stopDataWatch=null;
+let currentUser=null, userData={let securityUnlocked = false;tests:[],patients:[],settings:{labName:"ALMS LABORATORY",phone:"",address:"",footer:"Thank you for visiting our Laboratory."}}, currentPage="dashboard", selectedTests=[], lastReportId="", stopDataWatch=null;
 
 function msg(t,good=false){$("authMessage").style.color=good?"#13805e":"#b42318";$("authMessage").textContent=t}
 function val(id){return ($(id)?.value||"").trim()}
