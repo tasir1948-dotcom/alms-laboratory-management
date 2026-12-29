@@ -96,7 +96,26 @@ function userRoot(){return "users/"+currentUser.uid+"/data"}
 function saveData(){return set(ref(db,userRoot()),userData)}
 function heading(t,s=""){return `<div style="margin-bottom:16px"><h1>${esc(t)}</h1><div class="muted">${esc(s)}</div></div>`}
 function field(label,id,placeholder="",type="text",value=""){return `<label>${esc(label)}</label><input class="field" id="${id}" type="${type}" placeholder="${esc(placeholder)}" value="${esc(value)}">`}
-function goPage(p){currentPage=p;document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));renderPage()}
+async function goPage(p){
+  if(p === "admin" && !isAdminUser()){
+    alert("Administrator access only.");
+    return;
+  }
+
+  if(p === "admin" || p === "settings"){
+    securityUnlocked = false;
+
+    const verified = await verifySecurityPassword();
+    if(!verified) return;
+  }
+
+  currentPage = p;
+
+  document.querySelectorAll(".topnav [data-page]")
+    .forEach(b => b.classList.toggle("active", b.dataset.page === p));
+
+  renderPage();
+}
 function togglePass(){async function verifySecurityPassword(){
   if(!currentUser || !currentUser.email){
     alert("Please login first.");
