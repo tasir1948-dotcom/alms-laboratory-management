@@ -97,7 +97,34 @@ function saveData(){return set(ref(db,userRoot()),userData)}
 function heading(t,s=""){return `<div style="margin-bottom:16px"><h1>${esc(t)}</h1><div class="muted">${esc(s)}</div></div>`}
 function field(label,id,placeholder="",type="text",value=""){return `<label>${esc(label)}</label><input class="field" id="${id}" type="${type}" placeholder="${esc(placeholder)}" value="${esc(value)}">`}
 function goPage(p){currentPage=p;document.querySelectorAll(".topnav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));renderPage()}
-function togglePass(){const p=$("password");p.type=p.type==="password"?"text":"password"}
+function togglePass(){async function verifySecurityPassword(){
+  if(!currentUser || !currentUser.email){
+    alert("Please login first.");
+    return false;
+  }
+
+  const password = prompt("Enter your Firebase account password:");
+
+  if(!password) return false;
+
+  try {
+    const credential = EmailAuthProvider.credential(
+      currentUser.email,
+      password
+    );
+
+    await reauthenticateWithCredential(currentUser, credential);
+
+    securityUnlocked = true;
+    alert("Security verified successfully.");
+    return true;
+
+  } catch(error) {
+    securityUnlocked = false;
+    alert("Incorrect password or verification failed.");
+    return false;
+  }
+}const p=$("password");p.type=p.type==="password"?"text":"password"}
 function toggleAuthBusy(b){["loginBtn","registerBtn"].forEach(id=>$(id).disabled=b)}
 async function doLogin(){const email=val("email"),password=$("password").value;if(!email||!password)return msg("Email and password are required.");toggleAuthBusy(true);try{await signInWithEmailAndPassword(auth,email,password);msg("")}catch(e){msg(authError(e))}finally{toggleAuthBusy(false)}}
 async function doRegister(){const email=val("email"),password=$("password").value;if(!email||password.length<6)return msg("Enter a valid email and a password with at least 6 characters.");toggleAuthBusy(true);try{const cred=await createUserWithEmailAndPassword(auth,email,password);await set(ref(db,"accessRequests/"+cred.user.uid),{email:email.toLowerCase(),status:"pending",requestedAt:Date.now()});await set(ref(db,"users/"+cred.user.uid+"/profile"),{email:email.toLowerCase(),createdAt:Date.now()});await signOut(auth);msg("Account created. Your access request has been sent to the administrator. Please wait for approval.",true)}catch(e){msg(authError(e))}finally{toggleAuthBusy(false)}}
