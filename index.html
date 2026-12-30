@@ -164,8 +164,13 @@ async function verifySecurityPassword(){
     alert("Incorrect password or verification failed.");
     return false;
   }
- }
-}["loginBtn","registerBtn"].forEach(id=>$(id).disabled=b)}
+}
+
+function toggleAuthBusy(b){
+  ["loginBtn","registerBtn"].forEach(id=>{
+    $(id).disabled = b;
+  });
+}
 async function doLogin(){const email=val("email"),password=$("password").value;if(!email||!password)return msg("Email and password are required.");toggleAuthBusy(true);try{await signInWithEmailAndPassword(auth,email,password);msg("")}catch(e){msg(authError(e))}finally{toggleAuthBusy(false)}}
 async function doRegister(){const email=val("email"),password=$("password").value;if(!email||password.length<6)return msg("Enter a valid email and a password with at least 6 characters.");toggleAuthBusy(true);try{const cred=await createUserWithEmailAndPassword(auth,email,password);await set(ref(db,"accessRequests/"+cred.user.uid),{email:email.toLowerCase(),status:"pending",requestedAt:Date.now()});await set(ref(db,"users/"+cred.user.uid+"/profile"),{email:email.toLowerCase(),createdAt:Date.now()});await signOut(auth);msg("Account created. Your access request has been sent to the administrator. Please wait for approval.",true)}catch(e){msg(authError(e))}finally{toggleAuthBusy(false)}}
 async function forgetPass(){const email=val("email");if(!email)return msg("Enter your email address first.");try{await sendPasswordResetEmail(auth,email);msg("If this email has an account, Firebase has sent a password reset email. Check your inbox and spam folder.",true)}catch(e){msg(authError(e))}}
